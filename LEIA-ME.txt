@@ -1,0 +1,16 @@
+EXPRESSE-SE — Português & English
+
+Como abrir:
+  Dê dois cliques em "expresse-se.html". Ele abre no navegador e funciona sem internet
+  (as fontes e a pronúncia podem depender da conexão).
+
+Pastas:
+  expresse-se.html     -> o app completo em um único arquivo (use este)
+  codigo-separado/     -> o mesmo app com o conteúdo separado:
+                          index.html (telas e lógica) + content.js (palavras, comparações e situações).
+                          Para adicionar palavras, edite content.js seguindo o formato das existentes.
+
+Observações (fora do Claude):
+  - O progresso fica salvo apenas neste navegador e neste dispositivo.
+  - O professor com IA fica desativado; os exercícios de escrita usam comparação com exemplo.
+  - A pronúncia usa a voz do próprio navegador.

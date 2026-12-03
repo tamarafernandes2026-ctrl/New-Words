@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expresse-se</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* VOICE: acolhedor e paciente, como um bom professor particular
+   IDEA: fichas de vocabulário sobre uma mesa de estudo
+   PICTURE: a ficha do dia e o anel do desafio diário, no topo do Início
+   COLOUR and TYPE: verde sálvia, verde escuro, bege claro, branco, amarelo suave; Fraunces + Nunito Sans
+   LAYOUT: barra lateral verde-escura no computador, barra inferior no celular; cartões em grade */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EFE5,#151d18);--card:light-dark(#FFFFFF,#1f2a23);--ink:light-dark(#1d2a22,#ebe9e0);--muted:light-dark(#5b6a60,#a7b2a9);
+--line:light-dark(#E3DCCD,#304037);--sage:light-dark(#8FAA89,#8FAA89);--sage2:light-dark(#E2EBDC,#26362b);--deep:#2C4A3A;--deep2:light-dark(#2C4A3A,#9cc39a);
+--sun:#EFCB6A;--sun2:light-dark(#FBF0D0,#3a331d);--ok:light-dark(#2f7a4c,#7fcf98);--okbg:light-dark(#E1F1E5,#1f3a29);--bad:light-dark(#A84B35,#f0a08a);--badbg:light-dark(#F8E4DD,#41261f);
+--r:18px;--sh:0 1px 2px rgba(30,45,35,.06),0 6px 20px rgba(30,45,35,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none}
+#app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav#nav{background:var(--deep);color:#F4EFE5;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-family:Fraunces,serif;font-size:26px;padding:0 10px 18px;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--sun);display:grid;place-items:center;color:var(--deep);font-style:normal;font-size:18px}
+nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#dfe8dc;text-decoration:none;font-weight:600;min-height:44px}
+nav a:hover{background:rgba(255,255,255,.07)}
+nav a.on{background:#F4EFE5;color:var(--deep)}
+.sync{margin-top:auto;font-size:13px;color:#b9cbb6;padding:10px 12px;line-height:1.4}
+main{padding:clamp(20px,3.5vw,44px) clamp(16px,4vw,56px) 96px;max-width:1180px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.2vw,24px);box-shadow:var(--sh)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.auto{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.mt{margin-top:24px}.mt2{margin-top:12px}.mt3{margin-top:36px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.lab{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--deep);color:#F4EFE5;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.btn.sun{background:var(--sun);color:#2C4A3A}
+.btn.ghost{background:transparent;color:var(--deep2);border:1.5px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#F4EFE5}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--sage2);color:var(--deep2)}
+.tag.en{background:var(--sun2);color:light-dark(#6d5310,#f1d68a)}
+.tag.g{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:18px 0 22px}
+.tabs .chip{flex:none}
+input[type=text],input[type=search],select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--deep);color:#F4EFE5;border-radius:24px;padding:clamp(22px,3.5vw,40px);position:relative;overflow:hidden}
+.hero .muted{color:#c9d8c5}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:rgba(143,170,137,.22)}
+.ringw{display:grid;place-items:center;position:relative;z-index:1}
+.ring{width:min(220px,60vw);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Fraunces,serif;font-size:40px;line-height:1}
+.ring b small{display:block;max-width:70%;font:600 14px "Nunito Sans",sans-serif;color:#c9d8c5;margin-top:6px}
+.namef{display:flex;gap:8px;margin-top:14px;max-width:420px}
+.namef input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.wod{position:relative;border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.wod.pt{background:var(--sage2)}.wod.en{background:var(--sun2)}.wod .tag{background:var(--card)}
+.wod h2{font-size:clamp(28px,3.4vw,38px);margin:6px 0 4px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:34px;line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--sage);min-height:4px;transition:height .5s}
+.bars i.today{background:var(--sun)}
+.bars span{font-size:13px;color:var(--muted)}
+.bars.dense{gap:3px}.bars.dense i{border-radius:3px}
+.pend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pend li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--bg)}
+/* word card */
+.wc{cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.wc:hover{transform:translateY(-2px)}
+.wc h3{font-size:24px}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--sage)}
+.word{font-size:clamp(34px,5vw,48px)}
+.ph{color:var(--muted);font-size:15px}
+.tr{font-weight:700;color:var(--deep2)}
+.sec{margin-top:22px}
+.sec>h4{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--muted)}
+.syn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.syn li{padding:10px 14px;border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.syn li b{font-size:17px}.syn li span{color:var(--muted);flex-basis:100%;font-size:15px}
+.amb{display:grid;gap:8px}
+.amb div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.amb div span{font-weight:700;color:var(--deep2);font-size:14px}
+.say{border:0;background:var(--sun2);color:light-dark(#6d5310,#f1d68a);border-radius:999px;width:36px;height:36px;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.say .ic{width:18px;height:18px}
+.ex{display:grid;gap:8px}.ex div{padding:10px 14px;border-left:3px solid var(--sage);background:var(--bg);border-radius:0 12px 12px 0}
+.ex .row{flex-wrap:nowrap;align-items:flex-start}
+.altc{display:flex;flex-wrap:wrap;gap:8px}.altc span{padding:6px 12px;border-radius:999px;background:var(--sage2);font-size:15px}
+/* sheet */
+#sheet{position:fixed;inset:0;background:rgba(20,30,24,.45);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+#sheet.on{display:flex}
+#sheet .panel{background:var(--card);border-radius:24px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:clamp(20px,3vw,32px);position:relative;animation:up .25s ease}
+@media(min-width:700px){#sheet{align-items:center}}
+.x{position:absolute;top:14px;right:14px;border:0;background:var(--bg);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+/* exercises */
+.q .qp{font-size:clamp(20px,2.6vw,26px);margin:8px 0 6px}
+.qs{color:var(--muted);font-style:italic}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:52px;font-size:16px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--sage)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px 18px;border-radius:14px;display:grid;gap:8px;animation:pop .3s ease}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h4{margin:0;font-size:17px}.fb.ok h4{color:var(--ok)}.fb.no h4{color:var(--bad)}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .4s}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;margin-top:16px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mb{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left;min-height:48px;font-size:15px}
+.mb.sel{border-color:var(--sun);background:var(--sun2)}.mb.done{border-color:var(--ok);background:var(--okbg);opacity:.75}.mb.err{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tcard{text-align:left;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.tcard:hover{border-color:var(--sage)}
+.tcard .ic{color:var(--sage);width:28px;height:28px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 22px}
+.steps span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.steps span.on{background:var(--sun);border-color:var(--sun);color:#2C4A3A}.steps span.ok{background:var(--sage2);color:var(--deep2);border-color:transparent}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:60vh;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:12px 16px;border-radius:18px;line-height:1.5}
+.msg.u{align-self:flex-end;background:var(--deep);color:#F4EFE5;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.cmp{display:grid;gap:14px}
+.cmp .pt{font-family:Fraunces,serif;font-size:24px}
+.trap{padding:12px 14px;border-radius:12px;background:var(--badbg)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.works div{padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--muted)}
+.hbar{display:grid;grid-template-columns:130px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hbar div{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--bad);border-radius:99px}
+.hbar b{text-align:right}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#F4EFE5;padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.ai-off{font-size:14px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--bg)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+ #app{grid-template-columns:minmax(0,1fr)}
+ nav#nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;z-index:40;gap:2px;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+ .brand,.sync{display:none}
+ nav a{flex:none;flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;min-width:68px;text-align:center}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .hero{grid-template-columns:minmax(0,1fr)}.ring{width:170px}
+ .g2{grid-template-columns:minmax(0,1fr)}
+ .amb div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .works{grid-template-columns:minmax(0,1fr)}
+ .match{grid-template-columns:minmax(0,1fr)}
+ .hbar{grid-template-columns:96px minmax(0,1fr) 40px}
+ .msg{max-width:95%}
+}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px;font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="app">
+ <nav id="nav" aria-label="Navegação principal"></nav>
+ <main id="main"><p class="muted">Carregando o Expresse-se…</p></main>
+</div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="panel"><button class="x" data-act="close" aria-label="Fechar">✕</button><div id="sheetc"></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* Expresse-se — conteúdo. Para adicionar palavras, acrescente objetos no mesmo formato. */
+window.PT = [
+{id:'importante',w:'importante',lvl:1,cat:'Comunicação',mean:'Algo que tem valor, peso ou que merece atenção especial.',
+syn:[['essencial','Aquilo sem o qual a coisa não funciona. Fala da base, do que não pode faltar.'],['fundamental','Serve de alicerce para algo maior. Muito usado em argumentos e estudos.'],['relevante','Tem ligação direta com o assunto em discussão. Ótimo para reuniões e trabalhos acadêmicos.'],['indispensável','Tom mais forte que "essencial": deixar de fora é inaceitável.'],['prioritário','Indica ordem: deve ser feito antes dos outros.'],['significativo','Tem tamanho ou impacto perceptível — ideal para números, resultados e mudanças.']],
+ex:['Dormir bem é essencial para render nos estudos.','Esse comentário é relevante para a nossa discussão.'],
+amb:[['Conversa informal','Pra mim, o essencial é a gente se divertir.'],['Trabalho','A migração do sistema é prioritária neste trimestre.'],['Faculdade','O artigo traz uma contribuição relevante para a área.'],['Apresentação','Observem este dado: houve uma queda significativa nas reclamações.'],['Escrita formal','A presença de todos os responsáveis é indispensável.']],
+alt:['Este é um ponto-chave.','Vale destacar que…','Isso merece atenção especial.','Não podemos deixar de considerar…'],
+q:{s:'As reclamações caíram 40% após a mudança — uma redução ___.',o:['significativa','essencial','prioritária','indispensável'],a:0,why:'Para falar do tamanho ou do impacto de um resultado, "significativa" é a escolha precisa. "Essencial" e "indispensável" falam do que não pode faltar; "prioritária", da ordem de execução.'},
+inf:'Isso é muito importante, gente, não esquece não.'},
+
+{id:'falar',w:'falar',lvl:1,cat:'Comunicação',mean:'Expressar algo com palavras. Na escrita, "falar" costuma soar vago — vale trocar por um verbo que mostre a intenção.',
+syn:[['dizer','Neutro, serve para quase tudo: "ele disse que…".'],['comentar','Falar brevemente, dando uma opinião ou observação.'],['mencionar','Citar de passagem, sem aprofundar.'],['afirmar','Dizer com segurança, sustentando uma posição.'],['ressaltar','Dar destaque a um ponto específico.'],['argumentar','Apresentar razões para defender uma ideia.']],
+ex:['O professor ressaltou que a prova será cumulativa.','Ela apenas mencionou o projeto, sem entrar em detalhes.'],
+amb:[['Conversa informal','Ele comentou que vai ter festa sábado.'],['Trabalho','A diretora afirmou que o prazo está mantido.'],['Faculdade','O autor argumenta que a linguagem molda o pensamento.'],['Apresentação','Quero ressaltar três pontos.'],['Escrita formal','Conforme mencionado no relatório anterior, …']],
+alt:['Como eu disse antes…','Gostaria de destacar que…','Em outras palavras…','Vale lembrar que…'],
+q:{s:'Na reunião, a gerente ___ que o prazo será mantido, sem deixar margem para dúvidas.',o:['afirmou','mencionou','comentou','ressaltou'],a:0,why:'"Afirmou" transmite firmeza, combinando com "sem deixar margem para dúvidas". "Mencionou" e "comentou" soam casuais; "ressaltou" dá destaque, mas não necessariamente certeza.'},
+inf:'Aí ele falou que a reunião foi cancelada.'},
+
+{id:'problema',w:'problema',lvl:1,cat:'Trabalho',mean:'Situação que atrapalha ou que precisa de solução.',
+syn:[['dificuldade','Algo que torna a tarefa mais trabalhosa, sem necessariamente impedir.'],['obstáculo','Algo que bloqueia o caminho e precisa ser superado.'],['impasse','Situação travada em que as partes não chegam a um acordo.'],['falha','Erro de funcionamento em um processo, sistema ou equipamento.'],['contratempo','Imprevisto que atrasa, geralmente passageiro.'],['desafio','Problema visto como oportunidade de superação; tom positivo.']],
+ex:['Tivemos um contratempo no trânsito e chegamos atrasados.','Encontramos uma falha no sistema de cadastro.'],
+amb:[['Conversa informal','Tive um contratempo, chego em 10 minutos!'],['Trabalho','Identificamos uma falha na integração com o fornecedor.'],['Faculdade','A principal dificuldade da pesquisa foi a coleta de dados.'],['Apresentação','Nosso maior desafio para o próximo ano é reduzir custos.'],['Escrita formal','As negociações chegaram a um impasse.']],
+alt:['Surgiu uma questão que precisa ser resolvida.','Encontramos um ponto de atenção.','Isso está nos travando.'],
+q:{s:'As duas equipes não chegam a um acordo sobre o orçamento: estamos diante de um ___.',o:['impasse','contratempo','desafio','obstáculo'],a:0,why:'"Impasse" descreve exatamente a falta de acordo entre partes. "Contratempo" é um imprevisto passageiro; "desafio" tem tom de oportunidade; "obstáculo" é algo no caminho, não um desacordo.'},
+inf:'O sistema deu problema de novo.'},
+
+{id:'resolver',w:'resolver',lvl:1,cat:'Trabalho',mean:'Encontrar uma saída para uma situação ou dar fim a uma pendência.',
+syn:[['solucionar','Resolver de forma definitiva; tom mais formal.'],['sanar','Eliminar uma dúvida, falha ou irregularidade.'],['contornar','Dar um jeito de seguir em frente sem eliminar a causa.'],['encaminhar','Dar andamento, colocar no caminho da solução.'],['equacionar','Organizar as partes de um problema complexo para resolvê-lo; formal.'],['dar conta','Conseguir lidar com algo; informal.']],
+ex:['A equipe de suporte solucionou o chamado em uma hora.','O professor sanou as dúvidas antes da prova.'],
+amb:[['Conversa informal','Relaxa, eu dou conta disso.'],['Trabalho','Vou encaminhar a solicitação ao setor responsável.'],['Faculdade','A monitoria ajudou a sanar minhas dúvidas de cálculo.'],['Apresentação','Contornamos o atraso com uma entrega parcial.'],['Escrita formal','Solicitamos que a pendência seja solucionada até sexta-feira.']],
+alt:['Vou cuidar disso.','Deixa comigo.','Vamos encontrar uma saída.','Já estou tratando do assunto.'],
+q:{s:'Ainda não eliminamos a causa do erro, mas conseguimos ___ a situação com uma solução temporária.',o:['contornar','solucionar','sanar','equacionar'],a:0,why:'"Contornar" é seguir em frente sem eliminar a causa — exatamente o caso de uma solução temporária. "Solucionar" e "sanar" indicam que o problema foi eliminado.'},
+inf:'Pode deixar que eu resolvo esse negócio aí.'},
+
+{id:'ajudar',w:'ajudar',lvl:1,cat:'Cotidiano',mean:'Fazer algo em favor de alguém ou de algum objetivo.',
+syn:[['auxiliar','Ajudar de forma prática, como apoio a quem faz a tarefa principal.'],['apoiar','Dar suporte, inclusive emocional ou institucional.'],['colaborar','Trabalhar junto, como parte de um grupo.'],['contribuir','Dar uma parte (ideia, dinheiro, esforço) para um resultado maior.'],['dar suporte','Expressão comum no trabalho, especialmente em TI e atendimento.'],['amparar','Proteger e acolher alguém em um momento difícil.']],
+ex:['Ela contribuiu com ideias excelentes para o projeto.','Meus amigos me apoiaram muito naquela fase.'],
+amb:[['Conversa informal','Valeu por me dar uma força!'],['Trabalho','A equipe de TI dará suporte durante a migração.'],['Faculdade','Cada integrante colaborou com uma seção do trabalho.'],['Apresentação','Agradeço a todos que contribuíram para este resultado.'],['Escrita formal','Solicito que o setor auxilie na organização do evento.']],
+alt:['Posso dar uma força?','Conte comigo.','Em que posso ser útil?','Fico à disposição.'],
+q:{s:'Cada setor vai ___ com uma parte do orçamento da festa de fim de ano.',o:['contribuir','amparar','auxiliar','apoiar'],a:0,why:'"Contribuir com uma parte" é a construção natural para quem dá uma fração para um resultado maior. "Amparar" é acolher alguém; "auxiliar" e "apoiar" não combinam com "com uma parte do orçamento".'},
+inf:'Me ajuda aí com esse relatório?'},
+
+{id:'coisa',w:'coisa',lvl:2,cat:'Comunicação',mean:'Palavra genérica que substitui quase tudo — e por isso deixa a mensagem imprecisa. Trocar "coisa" pelo termo certo deixa a fala mais clara.',
+syn:[['aspecto','Um lado ou característica de algo.'],['ponto','Um tópico específico de uma discussão.'],['questão','Assunto a ser discutido ou decidido.'],['item','Elemento de uma lista, pauta ou pedido.'],['assunto','Tema de uma conversa.'],['elemento','Parte que compõe um todo.']],
+ex:['Há um aspecto do contrato que me preocupa: a multa.','Vamos passar para o próximo item da pauta.'],
+amb:[['Conversa informal','Tenho um assunto pra falar com você.'],['Trabalho','Esse ponto precisa ser revisto antes da entrega.'],['Faculdade','O texto aborda a questão da desigualdade digital.'],['Apresentação','Vou dividir a análise em três aspectos.'],['Escrita formal','Segue a lista de itens solicitados.']],
+alt:['Um ponto que me chamou atenção foi…','Em relação a esse assunto…','Quanto a esse aspecto…'],
+q:{s:'Antes de encerrar, falta discutir o último ___ da pauta.',o:['item','aspecto','elemento','questão'],a:0,why:'Pauta é uma lista, e cada parte de uma lista é um "item". "Aspecto" é uma característica; "elemento", parte de um todo; "questão" pediria "a última questão".'},
+inf:'Tem uma coisa nesse relatório que tá errada.'},
+
+{id:'bom',w:'bom',lvl:1,cat:'Cotidiano',mean:'Que tem qualidade ou atende ao esperado. É útil, mas genérico: dizer em que algo é bom deixa a fala mais forte.',
+syn:[['adequado','Bom para aquela situação específica.'],['eficaz','Produz o resultado esperado.'],['eficiente','Produz o resultado gastando menos tempo ou recursos.'],['satisfatório','Atende ao mínimo esperado; não é um elogio forte.'],['excelente','Muito acima da média.'],['consistente','Bom de forma estável, sem oscilar.']],
+ex:['O novo processo é mais eficiente: faz o mesmo em metade do tempo.','A banca considerou o trabalho excelente.'],
+amb:[['Conversa informal','Esse restaurante é excelente!'],['Trabalho','A campanha foi eficaz: dobramos o número de inscritos.'],['Faculdade','A metodologia é adequada ao objetivo da pesquisa.'],['Apresentação','Tivemos resultados consistentes nos últimos seis meses.'],['Escrita formal','O desempenho foi considerado satisfatório.']],
+alt:['Funcionou muito bem.','Atendeu às expectativas.','Superou as expectativas.','Deu certo.'],
+q:{s:'O remédio é ___: elimina a dor em poucos minutos.',o:['eficaz','eficiente','satisfatório','consistente'],a:0,why:'"Eficaz" foca no resultado (eliminar a dor). "Eficiente" destacaria economia de tempo ou recursos. "Satisfatório" é morno demais para esse elogio.'},
+inf:'O trabalho dele foi bom.'},
+
+{id:'ruim',w:'ruim',lvl:1,cat:'Cotidiano',mean:'Que não tem qualidade ou não atende ao esperado.',
+syn:[['inadequado','Não serve para aquela situação.'],['insatisfatório','Abaixo do esperado; formal e educado.'],['precário','Em más condições, frágil, mal conservado.'],['desfavorável','Que joga contra; usado para cenários e condições.'],['ineficiente','Gasta tempo ou recursos demais para o resultado.'],['lamentável','Causa tristeza ou decepção; tom de crítica.']],
+ex:['O cenário econômico está desfavorável para novos investimentos.','As instalações do laboratório são precárias.'],
+amb:[['Conversa informal','Que filme fraco!'],['Trabalho','O resultado do trimestre foi insatisfatório.'],['Faculdade','A amostra é inadequada para generalizar os resultados.'],['Apresentação','O processo atual é ineficiente: leva cinco dias.'],['Escrita formal','As condições de trabalho foram consideradas precárias.']],
+alt:['Ficou abaixo do esperado.','Não atendeu às expectativas.','Há espaço para melhorar.','Deixou a desejar.'],
+q:{s:'A estrada estava em estado ___: buracos por toda parte e nenhuma iluminação.',o:['precário','desfavorável','insatisfatório','ineficiente'],a:0,why:'"Precário" descreve más condições físicas e de conservação. "Desfavorável" é para cenários; "ineficiente", para processos; "insatisfatório", para resultados.'},
+inf:'A apresentação foi bem ruim.'},
+
+{id:'mostrar',w:'mostrar',lvl:2,cat:'Estudos',mean:'Fazer alguém ver ou perceber algo.',
+syn:[['apresentar','Expor de forma organizada a um público.'],['demonstrar','Provar algo com argumentos, testes ou passo a passo.'],['evidenciar','Tornar claro e indiscutível; muito usado com dados.'],['indicar','Apontar uma tendência ou direção, sem certeza absoluta.'],['ilustrar','Mostrar por meio de exemplo ou imagem.'],['expor','Colocar à vista; também apresentar ideias.']],
+ex:['Os dados evidenciam a queda no consumo.','Vou ilustrar com um exemplo do nosso dia a dia.'],
+amb:[['Conversa informal','Deixa eu te mostrar uma foto.'],['Trabalho','O relatório indica uma tendência de alta.'],['Faculdade','O experimento demonstra a relação entre as variáveis.'],['Apresentação','Agora vou apresentar os resultados.'],['Escrita formal','Os números evidenciam a necessidade de mudança.']],
+alt:['Como vocês podem ver…','Os dados apontam que…','Isso fica claro quando…'],
+q:{s:'A pesquisa ainda é preliminar, mas os resultados ___ uma possível melhora.',o:['indicam','evidenciam','demonstram','ilustram'],a:0,why:'Com resultados preliminares, "indicam" é o verbo honesto: aponta uma tendência sem prometer certeza. "Evidenciam" e "demonstram" soariam fortes demais.'},
+inf:'O gráfico mostra que as vendas caíram.'},
+
+{id:'pensar',w:'pensar',lvl:2,cat:'Estudos',mean:'Usar a mente para analisar, decidir ou imaginar algo.',
+syn:[['refletir','Pensar com profundidade, olhando para as causas e consequências.'],['considerar','Levar em conta como possibilidade.'],['ponderar','Pesar prós e contras antes de decidir.'],['avaliar','Analisar para atribuir valor ou tomar uma decisão.'],['cogitar','Pensar como hipótese, ainda sem compromisso.'],['planejar','Pensar com antecedência em como fazer.']],
+ex:['Estou cogitando mudar de área.','Precisamos ponderar os riscos antes de assinar.'],
+amb:[['Conversa informal','Deixa eu pensar com calma e te respondo.'],['Trabalho','Vamos avaliar as propostas até quinta.'],['Faculdade','O texto nos leva a refletir sobre ética.'],['Apresentação','Considerem este cenário por um instante.'],['Escrita formal','Após ponderar os argumentos, a comissão decidiu…']],
+alt:['Na minha visão…','Levando em conta que…','Pesando prós e contras…'],
+q:{s:'Ainda não decidi, mas estou ___ a possibilidade de fazer intercâmbio.',o:['cogitando','ponderando','avaliando','refletindo'],a:0,why:'"Cogitar" é pensar em algo como hipótese, sem compromisso — combina com "ainda não decidi". "Ponderar" e "avaliar" sugerem uma análise mais avançada, e "refletir" pediria "sobre".'},
+inf:'Tô pensando em fazer outra faculdade.'},
+
+{id:'fazer',w:'fazer',lvl:1,cat:'Trabalho',mean:'Verbo coringa: serve para quase toda ação. Trocar por um verbo específico deixa a frase mais precisa.',
+syn:[['realizar','Fazer algo planejado; formal (realizar um evento, uma pesquisa).'],['executar','Pôr em prática um plano ou tarefa definida.'],['elaborar','Criar com cuidado, em etapas (relatório, proposta).'],['produzir','Gerar um resultado concreto.'],['desenvolver','Construir aos poucos, evoluindo (projeto, habilidade).'],['efetuar','Fazer uma operação; comum em finanças (efetuar um pagamento).']],
+ex:['Elaborei uma proposta para o cliente.','O pagamento foi efetuado ontem.'],
+amb:[['Conversa informal','Vou fazer um bolo hoje. (Aqui, "fazer" é o mais natural!)'],['Trabalho','A equipe executou o plano conforme o cronograma.'],['Faculdade','Realizamos uma pesquisa com 200 estudantes.'],['Apresentação','Desenvolvemos uma ferramenta para reduzir filas.'],['Escrita formal','Solicitamos que o pagamento seja efetuado até o dia 10.']],
+alt:['Colocamos em prática…','Ficou a cargo de…','Tomei a iniciativa de…'],
+q:{s:'Antes da reunião, preciso ___ um relatório detalhado com os números do mês.',o:['elaborar','efetuar','executar','realizar'],a:0,why:'Relatórios e propostas são "elaborados": criados com cuidado, em etapas. "Efetuar" é para operações (pagamento); "executar" e "realizar", para planos, tarefas e eventos.'},
+inf:'Eu fiz a pesquisa com os alunos.'},
+
+{id:'achar',w:'achar (opinião)',lvl:2,cat:'Comunicação',mean:'Na fala, "achar" expressa opinião ("eu acho que…"). Em contextos formais, soa inseguro e pode ser substituído.',
+syn:[['acreditar','Opinião com convicção.'],['considerar','Opinião depois de uma análise; formal.'],['entender','Muito usado no trabalho: "entendo que…" soa ponderado.'],['avaliar','Opinião técnica, baseada em critérios.'],['ter a impressão','Opinião baseada em percepção, ainda incerta.'],['defender','Sustentar uma opinião com argumentos.']],
+ex:['Entendo que precisamos rever o prazo.','Tenho a impressão de que ele não gostou da ideia.'],
+amb:[['Conversa informal','Acho que vai chover. (Natural na conversa.)'],['Trabalho','Entendo que essa é a melhor alternativa.'],['Faculdade','Defendo que a escola deve ensinar educação financeira.'],['Apresentação','Acreditamos que a mudança trará resultados.'],['Escrita formal','Consideramos a proposta viável.']],
+alt:['Na minha opinião…','Do meu ponto de vista…','A meu ver…','Me parece que…'],
+q:{s:'Em um e-mail ao diretor: "___ que a proposta B é mais viável, pelos custos menores."',o:['Entendo','Acho','Tenho a impressão','Cogito'],a:0,why:'"Entendo que" soa ponderado e profissional, ideal para um diretor. "Acho" é informal; "tenho a impressão" soa inseguro quando você tem um motivo claro (os custos).'},
+inf:'Eu acho que esse projeto não vai dar certo.'},
+
+{id:'mudar',w:'mudar',lvl:1,cat:'Cotidiano',mean:'Tornar diferente ou trocar uma coisa por outra.',
+syn:[['alterar','Mudar uma parte; neutro e formal.'],['modificar','Mudar a forma ou as características.'],['ajustar','Fazer pequenas mudanças para encaixar melhor.'],['transformar','Mudar profundamente.'],['substituir','Trocar uma coisa por outra.'],['adaptar','Mudar para servir a uma nova situação.']],
+ex:['Ajustamos o horário para atender os dois turnos.','A tecnologia transformou a forma como estudamos.'],
+amb:[['Conversa informal','Mudei de ideia!'],['Trabalho','Precisamos ajustar o cronograma.'],['Faculdade','Adaptei o questionário para o público infantil.'],['Apresentação','Esse projeto transformou o atendimento.'],['Escrita formal','A data da reunião foi alterada para o dia 15.']],
+alt:['Fizemos uma revisão em…','Repensamos a forma de…','Demos uma nova cara para…'],
+q:{s:'O texto está quase pronto; só preciso ___ alguns detalhes de formatação.',o:['ajustar','transformar','substituir','adaptar'],a:0,why:'"Ajustar" indica pequenas mudanças para encaixar — perfeito para detalhes. "Transformar" é mudança profunda; "substituir" é trocar uma coisa por outra.'},
+inf:'Mudaram a data da prova de novo.'},
+
+{id:'dificil',w:'difícil',lvl:2,cat:'Estudos',mean:'Que exige muito esforço, conhecimento ou cuidado.',
+syn:[['complexo','Tem muitas partes interligadas.'],['complicado','Confuso, cheio de obstáculos; mais informal.'],['desafiador','Difícil, mas estimulante; tom positivo.'],['árduo','Cansativo e exige esforço por muito tempo.'],['trabalhoso','Dá muito trabalho, mas não é necessariamente complexo.'],['delicado','Exige cuidado e tato; envolve sentimentos ou riscos.']],
+ex:['É um assunto delicado, vamos conversar com calma.','Preencher a planilha é trabalhoso, mas simples.'],
+amb:[['Conversa informal','Essa prova foi complicada!'],['Trabalho','O projeto é desafiador, e a equipe está animada.'],['Faculdade','É um tema complexo, com várias correntes teóricas.'],['Apresentação','Foi um percurso árduo até aqui.'],['Escrita formal','Trata-se de uma situação delicada.']],
+alt:['Não é algo simples.','Exige atenção.','Vai pedir bastante esforço.'],
+q:{s:'Precisamos comunicar as demissões com muito cuidado: é um tema ___.',o:['delicado','trabalhoso','complexo','árduo'],a:0,why:'"Delicado" é usado para temas que mexem com sentimentos e exigem tato. "Trabalhoso" fala de volume de trabalho; "complexo", de muitas partes.'},
+inf:'Essa matéria é muito difícil.'},
+
+{id:'muito',w:'muito',lvl:2,cat:'Comunicação',mean:'Intensifica uma ideia. Repetido demais, perde força — variar ajuda a dar o peso certo.',
+syn:[['bastante','Quantidade grande, porém neutra.'],['extremamente','Intensidade máxima; use com moderação.'],['consideravelmente','Em grau notável; ótimo para comparações.'],['significativamente','De forma mensurável; ótimo com dados.'],['demasiadamente','Mais do que deveria; tom negativo.'],['profundamente','Para sentimentos e mudanças intensas.']],
+ex:['Os custos aumentaram consideravelmente.','Fiquei profundamente grata pelo apoio.'],
+amb:[['Conversa informal','Tô bem cansada hoje.'],['Trabalho','O tempo de resposta caiu significativamente.'],['Faculdade','O tema foi bastante debatido nos anos 90.'],['Apresentação','É extremamente importante cumprir esse prazo.'],['Escrita formal','O prazo é demasiadamente curto para a demanda.']],
+alt:['de forma expressiva','em grande medida','pra valer (informal)'],
+q:{s:'Depois do treinamento, o número de erros caiu ___: de 50 para 12 por mês.',o:['significativamente','demasiadamente','profundamente','extremamente'],a:0,why:'Com dados mensuráveis, "significativamente" é o mais preciso. "Demasiadamente" indica excesso negativo; "profundamente" combina com sentimentos.'},
+inf:'Eu gostei muito, muito da palestra.'},
+
+{id:'pedir',w:'pedir',lvl:2,cat:'Trabalho',mean:'Dizer a alguém que você deseja receber algo ou que algo seja feito.',
+syn:[['solicitar','Pedir de forma formal e educada; padrão em e-mails.'],['requisitar','Pedir oficialmente, geralmente por um sistema ou procedimento.'],['reivindicar','Exigir algo que se considera um direito.'],['encomendar','Pedir que algo seja feito ou entregue (produto, serviço).'],['pleitear','Pedir formalmente, defendendo o pedido (cargo, bolsa).'],['convidar','Pedir a presença de alguém de forma gentil.']],
+ex:['Os funcionários reivindicam melhores condições.','Ela vai pleitear uma bolsa de mestrado.'],
+amb:[['Conversa informal','Pede uma pizza pra gente?'],['Trabalho','Solicito a gentileza de enviar o relatório.'],['Faculdade','Requisitei o histórico pelo portal do aluno.'],['Apresentação','Convido todos a participarem da próxima etapa.'],['Escrita formal','Os moradores reivindicam iluminação na rua.']],
+alt:['Poderia, por gentileza…?','Seria possível…?','Gostaria de solicitar…'],
+q:{s:'Os estudantes fizeram um abaixo-assinado para ___ mais horários de ônibus, que consideram um direito.',o:['reivindicar','solicitar','encomendar','requisitar'],a:0,why:'Quando se pede algo visto como um direito, o verbo é "reivindicar". "Solicitar" é um pedido neutro e educado; "encomendar" é para produtos e serviços.'},
+inf:'Pede pro RH mandar meu holerite.'},
+
+{id:'comecar',w:'começar',lvl:1,cat:'Trabalho',mean:'Dar o primeiro passo em algo.',
+syn:[['iniciar','Neutro e mais formal que "começar".'],['dar início','Expressão formal, comum em discursos e e-mails.'],['inaugurar','Começar oficialmente, com abertura ou cerimônia.'],['implantar','Começar a usar algo novo em uma organização (sistema, processo).'],['estrear','Fazer algo pela primeira vez publicamente.'],['retomar','Começar de novo algo que foi interrompido.']],
+ex:['Vamos retomar as aulas na segunda.','A empresa vai implantar um novo sistema de ponto.'],
+amb:[['Conversa informal','Bora começar?'],['Trabalho','Daremos início ao projeto em março.'],['Faculdade','Iniciei a coleta de dados ontem.'],['Apresentação','Para iniciar, uma pergunta.'],['Escrita formal','A nova unidade será inaugurada em junho.']],
+alt:['Para começar…','O primeiro passo é…','Vamos dar o pontapé inicial.'],
+q:{s:'Depois das férias, a equipe vai ___ as reuniões semanais que tinham sido suspensas.',o:['retomar','inaugurar','estrear','implantar'],a:0,why:'"Retomar" é começar de novo algo interrompido — exatamente as reuniões suspensas. "Inaugurar" e "estrear" indicam primeira vez.'},
+inf:'A gente começa o projeto semana que vem.'},
+
+{id:'explicar',w:'explicar',lvl:2,cat:'Estudos',mean:'Tornar algo compreensível para outra pessoa.',
+syn:[['esclarecer','Tirar dúvidas, deixar claro o que estava confuso.'],['detalhar','Explicar parte por parte, com profundidade.'],['justificar','Explicar o motivo de uma decisão ou atitude.'],['elucidar','Esclarecer algo obscuro; formal e acadêmico.'],['exemplificar','Explicar por meio de exemplos.'],['expor','Apresentar ideias de forma organizada.']],
+ex:['Pode detalhar como será a nova escala?','Ele justificou a ausência com um atestado.'],
+amb:[['Conversa informal','Me explica de novo?'],['Trabalho','Gostaria de esclarecer um ponto do contrato.'],['Faculdade','O estudo busca elucidar as causas do fenômeno.'],['Apresentação','Vou exemplificar com um caso real.'],['Escrita formal','Solicitamos que o setor justifique o atraso.']],
+alt:['Em outras palavras…','Ou seja…','Para deixar mais claro…'],
+q:{s:'O gestor pediu que eu ___ por que escolhi o fornecedor mais caro.',o:['justificasse','detalhasse','exemplificasse','elucidasse'],a:0,why:'Explicar o motivo de uma escolha é "justificar". "Detalhar" seria descrever as partes; "exemplificar" é dar exemplos.'},
+inf:'Você pode explicar melhor isso aí?'},
+
+{id:'usar',w:'usar',lvl:1,cat:'Cotidiano',mean:'Servir-se de algo para algum fim.',
+syn:[['utilizar','Mais formal que "usar"; comum na escrita.'],['empregar','Usar uma técnica, termo ou recurso; formal.'],['aplicar','Colocar em prática um conhecimento ou regra.'],['recorrer a','Usar como recurso quando há necessidade.'],['valer-se de','Aproveitar algo em benefício próprio; formal.'],['aproveitar','Usar bem uma oportunidade.']],
+ex:['Apliquei o que aprendi no curso.','Recorri ao manual quando o sistema travou.'],
+amb:[['Conversa informal','Pode usar meu carregador.'],['Trabalho','Aplicamos a nova metodologia no atendimento.'],['Faculdade','O autor emprega termos técnicos com precisão.'],['Apresentação','Utilizamos dados públicos nesta análise.'],['Escrita formal','O candidato valeu-se de sua experiência para…']],
+alt:['Fazer uso de…','Lançar mão de…','Tirar proveito de…'],
+q:{s:'Quando o sistema caiu, a equipe ___ ao plano de contingência.',o:['recorreu','aplicou','empregou','aproveitou'],a:0,why:'"Recorrer a" é usar um recurso diante de uma necessidade — e só ele combina com a preposição "ao". "Aplicar" e "empregar" não pedem "a".'},
+inf:'Eu usei uns vídeos pra estudar pra prova.'},
+
+{id:'ver',w:'ver',lvl:1,cat:'Cotidiano',mean:'Perceber com os olhos — ou, de forma figurada, perceber e compreender.',
+syn:[['observar','Olhar com atenção, de propósito.'],['notar','Perceber algo, às vezes de repente.'],['perceber','Dar-se conta; envolve compreensão.'],['constatar','Verificar e confirmar um fato; formal.'],['analisar','Examinar em detalhes.'],['conferir','Checar se está certo.']],
+ex:['Constatamos que o erro vinha da planilha.','Notei que você mudou o cabelo!'],
+amb:[['Conversa informal','Viu o jogo ontem?'],['Trabalho','Pode conferir os valores antes de enviar?'],['Faculdade','Observamos o comportamento das crianças durante o recreio.'],['Apresentação','Percebam a diferença entre os dois gráficos.'],['Escrita formal','Após a auditoria, constatou-se uma inconsistência.']],
+alt:['Dá para perceber que…','Chama atenção o fato de…','Fica evidente que…'],
+q:{s:'Antes de enviar a nota fiscal, por favor, ___ se o CNPJ está correto.',o:['confira','observe','constate','note'],a:0,why:'Checar se algo está certo é "conferir". "Constatar" é confirmar um fato já verificado; "observar" e "notar" não trazem a ideia de checagem.'},
+inf:'Vi que a planilha tá com erro.'},
+
+{id:'dar',w:'dar',lvl:2,cat:'Trabalho',mean:'Passar algo para alguém. É um verbo coringa, com dezenas de usos.',
+syn:[['entregar','Passar algo concreto às mãos de alguém.'],['fornecer','Abastecer, prover (dados, materiais).'],['oferecer','Colocar à disposição, sem obrigação.'],['conceder','Dar permissão, benefício ou desconto; formal.'],['disponibilizar','Tornar algo acessível (arquivo, serviço).'],['proporcionar','Possibilitar uma experiência ou condição.']],
+ex:['A empresa concedeu 10% de desconto.','O curso proporciona uma visão prática do mercado.'],
+amb:[['Conversa informal','Te dou uma carona.'],['Trabalho','O fornecedor vai fornecer os dados até sexta.'],['Faculdade','O professor disponibilizou os slides no portal.'],['Apresentação','Este projeto proporciona mais autonomia às equipes.'],['Escrita formal','Foi concedido prazo adicional de cinco dias.']],
+alt:['Colocar à disposição','Fazer chegar até…','Repassar para…'],
+q:{s:'Os slides da aula já foram ___ no portal do aluno.',o:['disponibilizados','concedidos','fornecidos','proporcionados'],a:0,why:'Tornar arquivos acessíveis em um portal é "disponibilizar". "Conceder" é dar permissão ou benefício; "proporcionar" é possibilitar uma experiência.'},
+inf:'O professor deu os slides pra gente.'},
+
+{id:'acabar',w:'acabar',lvl:1,cat:'Trabalho',mean:'Chegar ao fim ou levar algo até o fim.',
+syn:[['concluir','Terminar com sucesso uma tarefa ou etapa.'],['finalizar','Dar o último passo de um processo.'],['encerrar','Pôr fim de forma oficial (reunião, conta, contrato).'],['terminar','Neutro, serve em qualquer contexto.'],['esgotar','Acabar por completo um recurso (estoque, prazo).'],['cessar','Parar; formal (cessar as atividades).']],
+ex:['Concluí o curso em dezembro.','Os ingressos se esgotaram em uma hora.'],
+amb:[['Conversa informal','Acabou a bateria do celular.'],['Trabalho','Vou encerrar a reunião com os próximos passos.'],['Faculdade','Concluímos que a hipótese se confirma.'],['Apresentação','Para finalizar, um agradecimento.'],['Escrita formal','A empresa cessou suas atividades em 2020.']],
+alt:['Para fechar…','Chegamos ao fim de…','Missão cumprida!'],
+q:{s:'Os ingressos para o show se ___ em uma hora; não há mais nenhum à venda.',o:['esgotaram','concluíram','encerraram','finalizaram'],a:0,why:'Estoques, ingressos e prazos se "esgotam" (acabam por completo). "Concluir" e "finalizar" pedem alguém que termina uma tarefa; "encerrar" é pôr fim de forma oficial.'},
+inf:'Acabei o TCC finalmente!'},
+
+{id:'conseguir',w:'conseguir',lvl:2,cat:'Trabalho',mean:'Chegar a um resultado depois de esforço.',
+syn:[['obter','Receber ou adquirir algo; formal.'],['alcançar','Chegar a uma meta ou patamar.'],['atingir','Chegar a um número ou nível definido.'],['conquistar','Ganhar algo com mérito e esforço; tom de vitória.'],['viabilizar','Tornar algo possível.'],['garantir','Assegurar que algo aconteça.']],
+ex:['Atingimos 100% da meta.','Ela conquistou a vaga depois de três entrevistas.'],
+amb:[['Conversa informal','Consegui! Passei na prova!'],['Trabalho','Atingimos a meta de vendas do trimestre.'],['Faculdade','Obtive nota máxima no seminário.'],['Apresentação','Essa parceria viabilizou a expansão.'],['Escrita formal','A equipe alcançou resultados expressivos.']],
+alt:['Deu certo!','Chegamos lá.','Fomos bem-sucedidos em…'],
+q:{s:'A parceria com a prefeitura ___ a construção da nova biblioteca.',o:['viabilizou','conquistou','atingiu','obteve'],a:0,why:'Tornar algo possível é "viabilizar". "Atingir" pede uma meta ou número; "conquistar" e "obter" indicam ganhar ou receber algo.'},
+inf:'A gente conseguiu bater a meta.'},
+
+{id:'rapido',w:'rápido',lvl:1,cat:'Cotidiano',mean:'Que acontece ou se faz em pouco tempo.',
+syn:[['ágil','Rápido e flexível; muito usado para equipes e processos.'],['veloz','Alta velocidade física.'],['imediato','Sem intervalo, na hora.'],['breve','Curto em duração.'],['dinâmico','Cheio de movimento e mudança; animado.'],['pontual','No horário certo; também: localizado, específico.']],
+ex:['A resposta foi imediata.','Faremos uma reunião breve, de 15 minutos.'],
+amb:[['Conversa informal','Foi rapidinho!'],['Trabalho','Precisamos de um processo mais ágil de aprovação.'],['Faculdade','Faço uma breve introdução antes do tema.'],['Apresentação','A aula foi dinâmica, com muitos exemplos.'],['Escrita formal','Solicitamos providências imediatas.']],
+alt:['Num piscar de olhos (informal)','Em pouco tempo','Sem demora'],
+q:{s:'Vamos fazer uma reunião ___ de dez minutos só para alinhar o cronograma.',o:['breve','ágil','veloz','dinâmica'],a:0,why:'Para duração curta, a palavra é "breve". "Ágil" fala de agilidade em processos; "veloz", de velocidade física.'},
+inf:'Vou fazer um resumo rápido.'}
+];
+
+window.EN = [
+{id:'important',w:'important',pt:'importante',lvl:1,cat:'Comunicação',ph:'im-PÓR-tânt (o "t" final quase some)',mean:'Que tem valor ou merece atenção. É neutra e serve em quase tudo.',
+ex:[["It's important to drink water during the day.","É importante beber água ao longo do dia."],["This is an important meeting — please be on time.","Esta é uma reunião importante — por favor, sejam pontuais."]],
+syn:[['essential','Não dá para ficar sem; faz parte da base.'],['crucial','Decisivo: o resultado depende disso.'],['significant','Grande o bastante para fazer diferença (números, mudanças).'],['relevant','Tem relação com o assunto em pauta.'],['necessary','Precisa acontecer; tom prático, sem ênfase.'],['key','Principal, central: "a key point".']],
+when:'Reuniões ("a key point"), apresentações com dados ("a significant increase"), conversas do dia a dia ("it\'s important to me").',
+q:{s:'Sales grew 35% this quarter — a ___ increase.',o:['significant','necessary','relevant','essential'],a:0,why:'Para o tamanho de uma mudança, "significant" é a palavra natural. "Necessary" é algo que precisa acontecer; "relevant", algo ligado ao tema; "essential", algo indispensável.'}},
+
+{id:'issue',w:'issue',pt:'problema, questão',lvl:1,cat:'Trabalho',ph:'Í-shu',mean:'No inglês do dia a dia e do trabalho, "issue" é a forma mais neutra e educada de dizer que algo está errado.',
+ex:[["We're having an issue with the login page.","Estamos com um problema na página de login."],["No issues at all — everything went smoothly.","Problema nenhum — deu tudo certo."]],
+syn:[['problem','Mais direto; pode soar mais grave.'],['glitch','Pequena falha técnica, geralmente passageira.'],['setback','Revés que atrasa o progresso.'],['challenge','Problema visto como algo a superar; tom positivo.'],['concern','Preocupação; ótimo para levantar um ponto com educação.'],['bug','Erro em software.']],
+when:'Suporte técnico, reuniões ("I have a concern about…"), e-mails ("we found an issue").',
+q:{s:'In a meeting, you politely say: "I have one ___ about the timeline: it looks too tight."',o:['concern','glitch','bug','setback'],a:0,why:'"Concern" é a forma educada de levantar uma preocupação. "Glitch" e "bug" são falhas técnicas; "setback" é um revés que já aconteceu.'}},
+
+{id:'help',w:'help',pt:'ajudar, ajuda',lvl:1,cat:'Cotidiano',ph:'rélp (o "h" é um sopro leve)',mean:'Ajudar alguém. Há formas mais naturais e educadas de oferecer e pedir ajuda.',
+ex:[["Could you help me with this report?","Você poderia me ajudar com este relatório?"],["Thanks for your help!","Obrigada pela ajuda!"]],
+syn:[['give a hand','Informal e simpático: "Can you give me a hand?"'],['assist','Formal; comum no atendimento: "How can I assist you?"'],['support','Apoiar ao longo do tempo, inclusive emocionalmente.'],['pitch in','Contribuir junto com outras pessoas.'],['back up','Apoiar alguém, defender sua posição.']],
+when:'Pedir ajuda a colegas, atendimento ao cliente, oferecer ajuda ("Let me know if you need anything").',
+q:{s:'A customer calls the store. The attendant says: "Good morning! How can I ___ you?"',o:['assist','give a hand','pitch in','back up'],a:0,why:'"How can I assist you?" é a fórmula clássica e educada do atendimento. "Give a hand" é informal; "pitch in" é contribuir em grupo.'}},
+
+{id:'think',w:'think',pt:'pensar, achar',lvl:1,cat:'Comunicação',ph:'think (ponta da língua entre os dentes no "th")',mean:'"I think" é o "eu acho" do inglês. Variar deixa sua opinião mais clara e com o grau certo de certeza.',
+ex:[["I think we should leave earlier.","Acho que deveríamos sair mais cedo."],["Let me think about it.","Deixa eu pensar sobre isso."]],
+syn:[['believe','Opinião com convicção.'],['guess','Informal, com pouca certeza: "I guess so".'],['feel','Opinião baseada em intuição: "I feel like…".'],['suppose','Suposição, às vezes com resignação: "I suppose you\'re right".'],['consider','Pensar com cuidado antes de decidir.']],
+when:'Dar opinião em reuniões ("I believe…"), conversas casuais ("I guess", "I feel like").',
+q:{s:"Your friend asks if you're coming. You're not sure: \"I ___ so, if I finish work on time.\"",o:['guess','believe','consider','feel'],a:0,why:'"I guess so" é a resposta natural e informal quando há pouca certeza. "I believe so" soaria mais confiante e formal; "consider" e "feel" não funcionam nessa estrutura.'}},
+
+{id:'good',w:'good',pt:'bom',lvl:1,cat:'Cotidiano',ph:'gud',mean:'Bom, mas genérico. Falantes nativos usam variações para dar o grau certo de elogio.',
+ex:[["That was a really good movie.","Foi um filme muito bom."],["Sounds good to me!","Por mim, tá ótimo!"]],
+syn:[['great','Muito bom; entusiasmo.'],['awesome','Informal, entusiasmado.'],['solid','Bom e confiável, sem exagero: "a solid plan".'],['decent','Razoável, aceitável; elogio moderado.'],['outstanding','Excepcional; ótimo para feedback profissional.'],['effective','Funciona, produz resultado.']],
+when:'Feedback no trabalho ("solid work", "outstanding presentation"), conversas ("awesome!"), avaliações ("decent price").',
+q:{s:'Your manager gives feedback: "It\'s not perfect, but it\'s a ___ first draft. We can build on it."',o:['solid','outstanding','awesome','effective'],a:0,why:'"Solid" indica algo bom e confiável, que serve de base — combina com "we can build on it". "Outstanding" é excepcional demais para "not perfect"; "awesome" é informal; "effective" fala de resultado, não de um rascunho.'}},
+
+{id:'bad',w:'bad',pt:'ruim',lvl:1,cat:'Cotidiano',ph:'béd (boca bem aberta no "a")',mean:'Ruim. Em inglês, é comum suavizar a crítica com "not great" ou "not ideal".',
+ex:[["The weather is bad today.","O tempo está ruim hoje."],["That's not a bad idea!","Não é uma má ideia!"]],
+syn:[['not great','Suave e educado: "the results weren\'t great".'],['poor','Formal; comum em avaliações ("poor quality").'],['awful','Muito ruim; forte.'],['not ideal','Diplomático; muito usado no trabalho.'],['disappointing','Abaixo da expectativa.']],
+when:'Críticas diplomáticas no trabalho ("not ideal"), avaliações ("poor service"), desabafos ("an awful day").',
+q:{s:'In a meeting, you want to be diplomatic about a delay: "Missing the deadline is ___, but we can recover."',o:['not ideal','awful','disappointing','poor'],a:0,why:'"Not ideal" é a crítica diplomática típica do ambiente de trabalho. "Awful" é forte demais; "poor" descreve qualidade, não uma situação; "disappointing" soa como cobrança.'}},
+
+{id:'busy',w:'busy',pt:'ocupado(a)',lvl:1,cat:'Trabalho',ph:'BÍ-zi (não "bâsi")',mean:'Ocupado, com muita coisa para fazer.',
+ex:[["Sorry, I'm a bit busy right now.","Desculpa, estou um pouco ocupada agora."],["It's been a busy week.","Foi uma semana corrida."]],
+syn:[['swamped','Atolado de trabalho; informal.'],['tied up','Preso em algo no momento: "I\'m tied up in a meeting".'],['packed','Agenda lotada: "a packed schedule".'],['hectic','Agitado, corrido: "a hectic day".'],['occupied','Usado para lugares (banheiro, assento), não para pessoas ocupadas.']],
+when:'Recusar algo com educação, explicar um atraso, falar da rotina.',
+q:{s:'A colleague calls. You answer quickly: "Can I call you back? I\'m ___ in a meeting."',o:['tied up','occupied','hectic','packed'],a:0,why:'"Tied up" significa preso em algo no momento — perfeito para "in a meeting". "Occupied" é para lugares; "hectic" descreve dias; "packed", agendas.'}},
+
+{id:'actually',w:'actually',pt:'na verdade (falso cognato!)',lvl:2,cat:'Comunicação',ph:'ÉK-tchu-uh-li',mean:'Não significa "atualmente"! "Actually" quer dizer "na verdade", "de fato". "Atualmente" é "currently" ou "nowadays".',
+ex:[["Actually, I prefer coffee.","Na verdade, prefiro café."],["I currently work in telecom.","Atualmente trabalho com telecom."]],
+syn:[['in fact','Reforça ou corrige com um fato.'],['to be honest','Introduz uma opinião sincera.'],['as a matter of fact','Mais enfático e formal.'],['currently','Corresponde a "atualmente" — a confusão mais comum.'],['nowadays','Hoje em dia, em comparação com o passado.']],
+when:'Corrigir alguém com gentileza ("Actually, it\'s on Friday"), mudar de ideia, mostrar surpresa.',
+q:{s:'Você quer dizer "Atualmente, eu estudo engenharia". Qual frase está correta?',o:['I currently study engineering.','I actually study engineering.','Actually I study engineering now days.','I study engineering actually.'],a:0,why:'"Atualmente" é "currently". "Actually" é falso cognato e significa "na verdade" — "I actually study engineering" quer dizer "na verdade, eu estudo engenharia".'}},
+
+{id:'eventually',w:'eventually',pt:'no fim das contas (falso cognato!)',lvl:2,cat:'Comunicação',ph:'i-VÉN-tchu-uh-li',mean:'Não significa "eventualmente" (de vez em quando)! "Eventually" é "no fim das contas", "com o tempo". "Eventualmente" é "occasionally".',
+ex:[["It took months, but she eventually got the job.","Levou meses, mas ela acabou conseguindo a vaga."],["I occasionally work from home.","Eventualmente trabalho de casa."]],
+syn:[['in the end','No fim, depois de tudo.'],['finally','Finalmente, depois de espera.'],['sooner or later','Mais cedo ou mais tarde.'],['occasionally','Corresponde a "eventualmente": de vez em quando.'],['from time to time','De vez em quando; informal.']],
+when:'Contar histórias com desfecho; falar de frequência (aí use "occasionally").',
+q:{s:'Você quer dizer: "Eventualmente eu vou ao escritório" (de vez em quando).',o:['I occasionally go to the office.','I eventually go to the office.','I go eventually to the office.','Eventually, I go to the office sometimes.'],a:0,why:'"Eventualmente" (de vez em quando) é "occasionally". "Eventually" significa "no fim das contas" — a frase diria que você acabará indo ao escritório um dia.'}},
+
+{id:'pretend',w:'pretend',pt:'fingir (falso cognato!)',lvl:2,cat:'Comunicação',ph:'pri-TÉND',mean:'"Pretend" é fingir. "Pretender" (ter a intenção) é "plan to" ou "intend to".',
+ex:[["He pretended he didn't see me.","Ele fingiu que não me viu."],["I plan to travel next year.","Pretendo viajar no ano que vem."]],
+syn:[['intend to','Pretender, ter a intenção; formal.'],['plan to','Planejar; natural no dia a dia.'],['be going to','Intenção já decidida.'],['fake','Fingir algo de forma enganosa.'],['act like','Agir como se fosse: "act like nothing happened".']],
+when:'Falar de planos (use "plan to"), contar histórias ("he pretended to…").',
+q:{s:'Você quer dizer "Pretendo fazer mestrado".',o:["I plan to do a master's degree.","I pretend to do a master's degree.","I pretend doing a master's.","I'm pretending a master's degree."],a:0,why:'"Pretender" (ter intenção) é "plan to" ou "intend to". "I pretend to do a master\'s" significaria "finjo fazer mestrado".'}},
+
+{id:'appreciate',w:'appreciate',pt:'agradecer, valorizar',lvl:2,cat:'Trabalho',ph:'a-PRÍ-shi-eit',mean:'Forma elegante de agradecer, muito usada no trabalho: "I appreciate it". Também significa valorizar.',
+ex:[["I really appreciate your help.","Agradeço muito a sua ajuda."],["I'd appreciate it if you could reply by Friday.","Agradeceria se você pudesse responder até sexta."]],
+syn:[['thank','Agradecimento direto: "Thank you so much".'],['be grateful','Gratidão mais profunda: "I\'m grateful for…".'],['value','Valorizar: "We value your feedback".'],['thanks a lot','Informal (cuidado: com o tom errado, soa irônico).']],
+when:'E-mails profissionais, pedidos educados ("I\'d appreciate it if…"), agradecimentos.',
+q:{s:'Polite email request: "I\'d ___ it if you could send the report by Friday."',o:['appreciate','thank','value','grateful'],a:0,why:'"I\'d appreciate it if you could…" é a fórmula educada de pedido. "Thank" não aceita essa estrutura; "grateful" pediria "I\'d be grateful if…".'}},
+
+{id:'reachout',w:'reach out',pt:'entrar em contato',lvl:2,cat:'Trabalho',ph:'rítch ÁUT',mean:'Muito usado em e-mails americanos: entrar em contato, procurar alguém.',
+ex:[["Feel free to reach out if you have any questions.","Fique à vontade para entrar em contato se tiver dúvidas."],["I'm reaching out about the job opening.","Estou entrando em contato sobre a vaga."]],
+syn:[['contact','Neutro e formal.'],['get in touch','Natural e simpático: "I\'ll get in touch next week".'],['drop a line','Informal: mandar uma mensagem.'],['follow up','Retomar um contato anterior.'],['ping','Informal: mensagem rápida no chat.']],
+when:'E-mails profissionais, networking, encerramento de mensagens.',
+q:{s:"You're messaging a coworker on the company chat: \"I'll ___ you later with the link.\"",o:['ping','reach out','contact','drop a line'],a:0,why:'No chat da empresa, "ping" é o verbo natural e rápido. "Reach out" pediria "to you"; "contact" soa formal demais para o chat; "drop a line" seria "drop you a line".'}},
+
+{id:'followup',w:'follow up',pt:'dar continuidade, retomar',lvl:2,cat:'Trabalho',ph:'FÓ-lou ÂP',mean:'Retomar um assunto ou contato para dar continuidade.',
+ex:[["I'm following up on my previous email.","Estou retomando meu e-mail anterior."],["Let's schedule a follow-up meeting.","Vamos marcar uma reunião de acompanhamento."]],
+syn:[['check in','Ver como algo ou alguém está: "Just checking in".'],['get back to','Dar a resposta depois: "I\'ll get back to you".'],['touch base','Conversar rapidamente para alinhar.'],['circle back','Voltar a um assunto depois; jargão corporativo.']],
+when:'Cobranças gentis por e-mail, reuniões, atendimento.',
+q:{s:'Someone asks you a question you can\'t answer now: "Let me check and ___ to you."',o:['get back','follow up','touch base','check in'],a:0,why:'"Get back to you" é dar a resposta depois. "Follow up", "touch base" e "check in" não se usam com "to you" dessa forma.'}},
+
+{id:'figureout',w:'figure out',pt:'descobrir, entender',lvl:2,cat:'Cotidiano',ph:'FÍ-guiâr ÁUT',mean:'Descobrir ou entender algo depois de pensar.',
+ex:[["I can't figure out how this app works.","Não consigo entender como esse app funciona."],["We'll figure it out.","A gente dá um jeito."]],
+syn:[['work out','Resolver, calcular, dar certo.'],['find out','Descobrir uma informação (alguém conta, você pesquisa).'],['understand','Compreender.'],['solve','Resolver um problema ou enigma.'],['sort out','Organizar, resolver uma situação bagunçada.']],
+when:'Problemas práticos, tecnologia, decisões.',
+q:{s:'You check the website to ___ what time the store opens.',o:['find out','figure out','work out','sort out'],a:0,why:'"Find out" é descobrir uma informação que já existe. "Figure out" exige raciocínio para chegar à resposta; "sort out" é organizar uma situação.'}},
+
+{id:'dealwith',w:'deal with',pt:'lidar com',lvl:2,cat:'Trabalho',ph:'DÍL uĩth',mean:'Lidar com uma situação, pessoa ou problema.',
+ex:[["I have to deal with a lot of emails every day.","Tenho que lidar com muitos e-mails todo dia."],["She deals with customer complaints.","Ela cuida das reclamações dos clientes."]],
+syn:[['handle','Lidar com competência; muito usado no trabalho.'],['cope with','Aguentar algo difícil emocionalmente.'],['manage','Administrar, dar conta.'],['take care of','Cuidar de algo, resolver.'],['tackle','Enfrentar de frente um problema difícil.']],
+when:'Trabalho, emoções ("cope with stress"), problemas.',
+q:{s:'After losing her job, she found it hard to ___ the stress.',o:['cope with','tackle','take care of','sort out'],a:0,why:'"Cope with" é aguentar algo emocionalmente difícil. "Tackle" é enfrentar um problema prático; "take care of" e "sort out" são resolver tarefas.'}},
+
+{id:'struggle',w:'struggle',pt:'ter dificuldade',lvl:2,cat:'Emoções',ph:'STRÂ-gol',mean:'Ter dificuldade, se esforçar muito com algo. Bem mais natural do que "have difficulty" na fala.',
+ex:[["I struggle with phrasal verbs.","Tenho dificuldade com phrasal verbs."],["It was a struggle to wake up early.","Foi uma luta acordar cedo."]],
+syn:[['have a hard time','Informal: "I\'m having a hard time with…".'],['have trouble','Dificuldade prática: "have trouble sleeping".'],['find it hard','Achar difícil.'],['be stuck','Estar travado, sem sair do lugar.']],
+when:'Falar de dificuldades nos estudos, no trabalho e na vida.',
+q:{s:'You\'re doing a crossword and can\'t move forward: "I\'m ___ on this one."',o:['stuck','struggling','having trouble','hard time'],a:0,why:'"I\'m stuck on this one" é a expressão natural para estar travado em algo específico. "Struggling" e "having trouble" pediriam "with".'}},
+
+{id:'awkward',w:'awkward',pt:'constrangedor, sem jeito',lvl:3,cat:'Emoções',ph:'ÓK-uârd',mean:'Situação desconfortável, sem graça; também pessoa sem jeito.',
+ex:[["There was an awkward silence.","Houve um silêncio constrangedor."],["I felt awkward at the party.","Me senti deslocada na festa."]],
+syn:[['embarrassing','Que causa vergonha.'],['uncomfortable','Desconfortável.'],['clumsy','Desajeitado fisicamente.'],['cringey','Gíria: dá vergonha alheia.'],['weird','Estranho.']],
+when:'Situações sociais, primeiros encontros, reuniões tensas.',
+q:{s:'On a first date, nobody knows what to say. There\'s an ___ silence.',o:['awkward','embarrassing','clumsy','cringey'],a:0,why:'"Awkward silence" é a combinação consagrada para aquele silêncio sem graça. "Embarrassing" é algo que causa vergonha; "clumsy" é desajeitado fisicamente.'}},
+
+{id:'schedule',w:'schedule',pt:'agenda, cronograma; agendar',lvl:2,cat:'Trabalho',ph:'SKÉ-djul',mean:'Como substantivo: agenda, cronograma. Como verbo: agendar.',
+ex:[["Let's schedule a call for Monday.","Vamos agendar uma ligação para segunda."],["My schedule is full this week.","Minha agenda está cheia esta semana."]],
+syn:[['book','Reservar (mesa, hotel, sala).'],['set up','Organizar, marcar: "set up a meeting".'],['arrange','Combinar, organizar; formal.'],['reschedule','Remarcar.'],['agenda','Pauta de reunião — falso amigo do português.']],
+when:'Marcar reuniões, falar da rotina, viagens.',
+q:{s:'Na reunião, alguém pergunta: "What\'s on the ___ for today?", querendo saber os assuntos a discutir.',o:['agenda','schedule','calendar','book'],a:0,why:'Em inglês, "agenda" é a pauta da reunião. A sua agenda pessoal é "schedule" ou "calendar".'}},
+
+{id:'available',w:'available',pt:'disponível',lvl:1,cat:'Trabalho',ph:'a-VÊI-la-bol',mean:'Disponível (pessoa, produto, horário).',
+ex:[["Are you available tomorrow at 3?","Você está disponível amanhã às 3?"],["This product is not available in Brazil.","Este produto não está disponível no Brasil."]],
+syn:[['free','Livre; informal: "Are you free tonight?"'],['open','Horário em aberto: "I\'m open on Friday".'],['in stock','Disponível em estoque.'],['on hand','À mão, disponível no momento.'],['accessible','Fácil de acessar.']],
+when:'Marcar horários, compras, atendimento.',
+q:{s:'Your friend texts: "Are you ___ tonight? Let\'s grab dinner!"',o:['free','available','in stock','on hand'],a:0,why:'Entre amigos, "Are you free?" é o mais natural. "Available" é correto, mas soa formal, típico do trabalho.'}},
+
+{id:'handle',w:'handle',pt:'lidar com, dar conta',lvl:2,cat:'Trabalho',ph:'RÉN-dol',mean:'Lidar com algo com competência; dar conta.',
+ex:[["Don't worry, I can handle it.","Fica tranquila, eu dou conta."],["Who handles the invoices?","Quem cuida das notas fiscais?"]],
+syn:[['manage','Administrar, conseguir.'],['take care of','Cuidar de algo, resolver.'],['be in charge of','Ser responsável por.'],['deal with','Lidar com (mais neutro).']],
+when:'Dividir tarefas, falar de responsabilidades, tranquilizar alguém.',
+q:{s:'In a job interview: "In my last position, I was ___ the team\'s budget."',o:['in charge of','handling with','dealing','taking care'],a:0,why:'"Be in charge of" é ser responsável por algo. "Handle" não leva "with"; "dealing" precisaria de "with"; "taking care" precisaria de "of".'}},
+
+{id:'assume',w:'assume',pt:'supor, presumir (atenção!)',lvl:3,cat:'Comunicação',ph:'a-SSÚUM',mean:'"Assume" é supor, presumir. "Assumir" um cargo é "take on" ou "take over"; "assumir a culpa" é "take the blame".',
+ex:[["I assume you've read the email.","Presumo que você leu o e-mail."],["She took over the project in May.","Ela assumiu o projeto em maio."]],
+syn:[['suppose','Supor; mais informal.'],['presume','Presumir; formal.'],['take on','Assumir uma responsabilidade nova.'],['take over','Assumir o controle de algo que era de outra pessoa.'],['admit','Assumir um erro, admitir.']],
+when:'Discussões ("Don\'t assume…"), mudanças de cargo ("take over").',
+q:{s:'Você quer dizer "Ela assumiu a coordenação depois que o chefe saiu".',o:['She took over the coordination after the boss left.','She assumed the coordination after the boss left.','She assumed over the coordination.','She took the coordination on over.'],a:0,why:'Assumir o controle de algo que era de outra pessoa é "take over". "Assume" é usado sobretudo no sentido de supor, e "assumed the coordination" soa estranho.'}},
+
+{id:'pushback',w:'push back',pt:'adiar; contestar',lvl:3,cat:'Trabalho',ph:'push BÉK',mean:'Dois usos no trabalho: adiar algo ("push back the meeting") e contestar uma ideia ("push back on a decision").',
+ex:[["Can we push the meeting back to 4?","Podemos adiar a reunião para as 4?"],["The team pushed back on the new rules.","A equipe contestou as novas regras."]],
+syn:[['postpone','Adiar; formal.'],['delay','Atrasar.'],['put off','Adiar, às vezes por procrastinação.'],['challenge','Questionar, contestar.'],['disagree','Discordar.']],
+when:'Reuniões, negociação de prazos, discordar com educação.',
+q:{s:"I keep ___ going to the dentist because I'm scared.",o:['putting off','pushing back on','postponing on','delaying on'],a:0,why:'"Put off" é adiar algo, muitas vezes por procrastinação ou medo. "Push back on" significa contestar; as outras opções não levam "on".'}},
+
+{id:'catchup',w:'catch up',pt:'colocar o papo em dia; recuperar o atraso',lvl:2,cat:'Cotidiano',ph:'kétch ÂP',mean:'Colocar a conversa em dia com alguém ou recuperar o que ficou para trás.',
+ex:[["Let's grab coffee and catch up!","Vamos tomar um café e colocar o papo em dia!"],["I need to catch up on my readings.","Preciso colocar as leituras em dia."]],
+syn:[['get up to speed','Ficar atualizado sobre um assunto (trabalho).'],['keep up','Acompanhar o ritmo.'],['fill in','Atualizar alguém: "Can you fill me in?"'],['reconnect','Retomar contato.']],
+when:'Encontrar amigos, voltar de férias, estudos atrasados.',
+q:{s:'You missed yesterday\'s meeting. You ask a colleague: "Can you ___ on what was decided?"',o:['fill me in','keep me up','catch up me','get me speed'],a:0,why:'"Fill me in" é pedir para alguém te atualizar. "Keep me up" significa "me manter acordada"; as outras formas não existem.'}},
+
+{id:'tired',w:'tired',pt:'cansado(a)',lvl:1,cat:'Emoções',ph:'TÁI-ârd',mean:'Cansado. Há várias formas de dizer o grau de cansaço.',
+ex:[["I'm too tired to go out tonight.","Estou cansada demais para sair hoje."],["I'm tired of waiting.","Estou cansada de esperar."]],
+syn:[['exhausted','Exausto, sem energia.'],['worn out','Esgotado depois de muito esforço.'],['drained','Sem energia emocional.'],['sleepy','Com sono — diferente de cansado!'],['burned out','Esgotado pelo trabalho por um longo período.']],
+when:'Rotina, trabalho, saúde e emoções.',
+q:{s:'After months of overtime, he felt completely ___ and needed a long break.',o:['burned out','sleepy','tired of','worn'],a:0,why:'"Burned out" descreve o esgotamento por trabalho prolongado. "Sleepy" é sono; "tired of" pede um complemento ("tired of waiting").'}}
+];
+
+window.CMP = [
+{id:'c1',pt:'Preciso resolver isso.',en:'I need to sort this out.',alts:[['I need to deal with this.','Foco em encarar a situação, mesmo sem solução clara.'],['I need to figure this out.','Quando é preciso raciocinar para descobrir como resolver.'],['I need to take care of this.','Tarefa prática, sob sua responsabilidade.']],trap:['I need to resolve this.','Correto, mas formal: soa como e-mail corporativo ou conflito sério. Na conversa, "sort out" é mais natural.'],works:'"Sort out" funciona para situações bagunçadas que precisam ser organizadas: documentos, mal-entendidos, agenda.',not:'Para um problema de lógica ou um enigma, prefira "figure out" ou "solve".'},
+{id:'c2',pt:'Estou morrendo de fome.',en:"I'm starving.",alts:[["I'm so hungry.",'Neutro.'],['I could eat a horse.','Bem-humorado e informal.']],trap:["I'm dying of hunger.",'Literal demais: soa como fome real e grave.'],works:'Exagero casual entre amigos e família.',not:'Em contexto formal, diga simplesmente "I\'m quite hungry".'},
+{id:'c3',pt:'Fica à vontade.',en:'Make yourself at home.',alts:[['Feel free to…','Para permitir uma ação: "Feel free to ask questions".'],['Help yourself.','Para comida e bebida: sirva-se.']],trap:['Stay at will.','Não existe em inglês com esse sentido.'],works:'"Make yourself at home" é para visitas na sua casa.',not:'Para permitir que alguém faça algo (perguntar, sentar), use "feel free to".'},
+{id:'c4',pt:'Tanto faz.',en:"I don't mind.",alts:[['Either way works for me.','Educado e neutro; ótimo no trabalho.'],['Whatever you prefer.','Gentil: passa a decisão para o outro.'],['Whatever.','Cuidado: sozinho, pode soar grosseiro ou desinteressado.']],trap:['So much does.','Tradução palavra por palavra, sem sentido em inglês.'],works:'"I don\'t mind" quando você realmente não tem preferência.',not:'"Whatever" sozinho, numa discussão, soa como pouco caso.'},
+{id:'c5',pt:'Pode deixar (comigo).',en:'Leave it to me.',alts:[["I've got it.",'Informal e rápido.'],['Will do!','Resposta curta a um pedido: "farei".'],['Consider it done.','Confiante, um pouco teatral.']],trap:['Can leave.','Não tem sentido em inglês.'],works:'"Will do" responde a pedidos simples no chat do trabalho.',not:'"Leave it to me" para algo muito pequeno pode soar exagerado.'},
+{id:'c6',pt:'Me avisa.',en:'Let me know.',alts:[['Keep me posted.','Me mantenha informada sobre novidades.'],['Give me a heads-up.','Me avisa com antecedência.']],trap:['Advise me.','Falso cognato: "advise" é aconselhar.'],works:'"Let me know" serve para quase tudo, formal ou informal.',not:'Para pedir aviso prévio de algo que vai acontecer, "give me a heads-up" é mais preciso.'},
+{id:'c7',pt:'Com certeza!',en:'Definitely!',alts:[['Absolutely!','Entusiasmado; concordância total.'],['For sure!','Informal, muito comum.'],['Of course.','Pode soar "óbvio" em alguns contextos.']],trap:['With certainty!','Gramaticalmente possível, mas ninguém fala assim numa conversa.'],works:'"Definitely" e "absolutely" para concordar com animação.',not:'"Of course" em resposta a "Did you finish?" pode soar como "que pergunta óbvia".'},
+{id:'c8',pt:'Que pena!',en:"That's too bad.",alts:[['What a shame.','Neutro; mais comum no Reino Unido, mas compreendido.'],['Bummer!','Gíria americana informal.'],["I'm sorry to hear that.",'Para notícias mais sérias; empático.']],trap:['What a feather!','"Pena" de ave — tradução literal que não faz sentido.'],works:'"That\'s too bad" para pequenos azares.',not:'Para notícias tristes (doença, perda), use "I\'m so sorry to hear that".'},
+{id:'c9',pt:'Faz sentido.',en:'That makes sense.',alts:[['I see.','Entendi; neutro.'],['Got it.','Informal: entendi.'],['Fair enough.','Aceito o seu argumento.']],trap:['That does sense.','Em inglês, sentido se "make", não se "do".'],works:'Equivalente quase perfeito ao português.',not:'Para concordar com uma decisão de que você não gosta tanto, "fair enough" é mais preciso.'},
+{id:'c10',pt:'Estou com saudade de você.',en:'I miss you.',alts:[["I've missed you!",'Ao reencontrar alguém.'],["I can't wait to see you.",'Foco no reencontro futuro.']],trap:['I have saudade of you.','"Saudade" não tem tradução de uma palavra; o inglês usa o verbo "miss".'],works:'"I miss you" serve para pessoas, lugares e até comidas ("I miss Brazilian food").',not:'Não existe um substantivo equivalente: não tente traduzir "saudade" como palavra.'},
+{id:'c11',pt:'Dar um jeito.',en:'Find a way.',alts:[['Work something out.','Chegar a um acordo ou solução combinada.'],['Make it work.','Fazer funcionar apesar das dificuldades.']],trap:['Give a way.','"Give way" significa ceder (inclusive no trânsito).'],works:'"We\'ll find a way" transmite otimismo.',not:'Para negociações entre pessoas, "work something out" é mais natural.'},
+{id:'c12',pt:'Correr atrás (de um objetivo).',en:'Go after it.',alts:[['Work hard for it.','Esforçar-se para conseguir.'],['Chase your dreams.','Inspiracional.'],['Catch up.','Correr atrás do atraso.']],trap:['Run behind.','Literal: soa como correr fisicamente atrás de algo.'],works:'"Go after it" para metas e oportunidades.',not:'Para recuperar um atraso nos estudos, use "catch up".'}
+];
+
+window.SIT = [
+{id:'trabalho',t:'Trabalho e reuniões',ic:'brief',d:'Alinhar, negociar prazos e dar retorno com clareza.',
+voc:[['Vamos alinhar.',"Let's get on the same page."],['Pauta da reunião','Meeting agenda'],['Próximos passos','Next steps'],['Prazo','Deadline'],['Te dou um retorno.',"I'll get back to you."],['Ponto de atenção','Something to keep in mind']],
+dlg:[['A',"Thanks for joining, everyone. Let's go over the agenda.",'Obrigada a todos por participarem. Vamos repassar a pauta.'],['B','Before we start, can I raise a quick concern about the deadline?','Antes de começar, posso levantar uma preocupação rápida sobre o prazo?'],['A','Sure, go ahead.','Claro, pode falar.'],['B','I think Friday is too tight. Could we push it back to Tuesday?','Acho que sexta está apertado. Podemos adiar para terça?'],['A',"That makes sense. Let's add that to our next steps.",'Faz sentido. Vamos colocar isso nos próximos passos.']],
+sims:[{lang:'pt',ctx:'Seu gestor pergunta, na reunião, se o relatório fica pronto hoje. Você precisa de mais um dia.',o:[['Hoje não dá, não.',0,'Seco demais para uma reunião e não oferece alternativa.'],['Consigo entregar amanhã até as 10h, com os dados revisados. Pode ser?',1,'Profissional: dá um prazo concreto, justifica e pede confirmação.'],['Vou tentar, mas não prometo nada.',0,'Vago: deixa o gestor sem previsão.']]},
+{lang:'en',ctx:'Your manager asks: "Can you send me the numbers?" You need some time.',o:[["Sure, I'll get back to you by 3 pm.",1,'Natural e profissional: confirma e dá um horário.'],['Yes, I will return you the numbers.',0,'"Return you" é tradução literal de "te retornar"; não se usa assim.'],['Wait.',0,'Curto demais; soa rude.']]}]},
+
+{id:'estudos',t:'Faculdade e estudos',ic:'cap',d:'Trabalhos em grupo, dúvidas, prazos e professores.',
+voc:[['Trabalho em grupo','Group project'],['Entregar o trabalho','Turn in the assignment'],['Tirar uma dúvida','Ask a question'],['Prova','Exam / test'],['Nota','Grade'],['Apresentar um seminário','Give a presentation']],
+dlg:[['A','Hey, did you finish your part of the group project?','Ei, você terminou sua parte do trabalho em grupo?'],['B',"Almost. I'm struggling with the conclusion.",'Quase. Estou com dificuldade na conclusão.'],['A','Want to go over it together after class?','Quer revisar juntos depois da aula?'],['B','That would be great. We need to turn it in by Thursday.','Seria ótimo. Precisamos entregar até quinta.']],
+sims:[{lang:'pt',ctx:'Você precisa escrever ao professor pedindo mais prazo.',o:[['Prof, dá pra entregar depois?',0,'Informal demais para um pedido ao professor.'],['Prezado professor, gostaria de solicitar um prazo adicional de dois dias para a entrega do trabalho, pois tive um imprevisto. Agradeço a compreensão.',1,'Cordial e claro: cumprimento, pedido, justificativa e agradecimento.'],['Professor, não vou conseguir entregar.',0,'Comunica o problema, mas não propõe solução.']]},
+{lang:'en',ctx:"You didn't understand part of the lecture. You ask the professor:",o:[['Could you go over the last part again, please?',1,'"Go over" é repassar; pedido educado e natural.'],['Can you explain me again?',0,'Erro comum: o certo é "explain it to me again".'],["I didn't understand nothing.",0,'Dupla negativa; o certo é "I didn\'t understand anything".']]}]},
+
+{id:'amigos',t:'Conversas com amigos',ic:'smile',d:'Convites, gírias leves e conversa do dia a dia.',
+voc:[['E aí, tudo bem?',"Hey, what's up?"],['Topa?','Are you in?'],['Tô dentro!','Count me in!'],['Fica pra próxima.','Rain check.'],['Que massa!',"That's awesome!"],['Sem problemas.','No worries.']],
+dlg:[['A','Hey! Long time no see! How have you been?','Oi! Quanto tempo! Como você tem andado?'],['B','Pretty good! Just super busy with work. You?','Tudo bem! Só muito ocupada com o trabalho. E você?'],['A',"Same. Hey, we're going out for pizza on Friday. Are you in?",'Também. Ei, vamos comer pizza na sexta. Topa?'],['B','Count me in!','Tô dentro!']],
+sims:[{lang:'pt',ctx:'Um amigo te convida para sair, mas você não pode hoje.',o:[['Hoje não rola, mas bora marcar no fim de semana?',1,'Natural e simpático: recusa e já propõe outra data.'],['Não posso comparecer.',0,'Formal demais entre amigos.'],['Não.',0,'Seco; pode soar como desinteresse.']]},
+{lang:'en',ctx:"A friend invites you to a party, but you can't go tonight.",o:[['Can I take a rain check?',1,'"Rain check" é deixar para outra vez; super natural.'],["I can't, I'm compromised.",0,'Falso cognato: "compromised" é comprometido no sentido de prejudicado. Diga "I have plans".'],['No, thank you, I will not go.',0,'Correto, mas frio demais entre amigos.']]}]},
+
+{id:'atendimento',t:'Atendimento ao público',ic:'headset',d:'Acolher, verificar e resolver com cordialidade.',
+voc:[['Em que posso ajudar?','How can I help you?'],['Um momento, por favor.','One moment, please.'],['Vou verificar para você.','Let me check that for you.'],['Peço desculpas pelo transtorno.','I apologize for the inconvenience.'],['Protocolo','Ticket / reference number'],['Posso ajudar em algo mais?','Is there anything else I can help you with?']],
+dlg:[['A','Good afternoon! How can I help you?','Boa tarde! Como posso ajudar?'],['B','My internet has been down since this morning.','Minha internet está fora desde hoje de manhã.'],['A',"I'm sorry about that. Let me check that for you. Could I have your account number?",'Sinto muito. Vou verificar. Pode me passar o número da sua conta?'],['B',"Sure, it's 4-5-7-2-1.",'Claro, é 4-5-7-2-1.'],['A',"Thank you. There's an outage in your area, and a technician is already on it.",'Obrigada. Há uma falha na sua região, e um técnico já está cuidando disso.']],
+sims:[{lang:'pt',ctx:'Um cliente irritado diz que está há três dias sem internet.',o:[['Entendo sua frustração e peço desculpas pelo transtorno. Vou verificar agora o que aconteceu e já te passo um prazo.',1,'Reconhece o sentimento, pede desculpas e oferece uma ação concreta.'],['Calma, senhor.',0,'Pedir calma costuma irritar ainda mais.'],['Não é culpa minha, é do sistema.',0,'Transfere a culpa e não resolve.']]},
+{lang:'en',ctx:'A customer complains about a late delivery.',o:[["I'm sorry for the delay. Let me check the status of your order right away.",1,'Pede desculpas e mostra ação.'],['Sorry for the inconvenient.',0,'"Inconvenient" é adjetivo; o substantivo é "inconvenience".'],["It's not my problem.",0,'Rude e não resolve.']]}]},
+
+{id:'apresentacoes',t:'Apresentações',ic:'present',d:'Abrir, conduzir e fechar uma fala com segurança.',
+voc:[['Para começar…','To start off…'],['Como vocês podem ver…','As you can see…'],['Agora vamos passar para…',"Let's move on to…"],['Em resumo','To sum up'],['Alguma pergunta?','Any questions?'],['Ótima pergunta.',"That's a great question."]],
+dlg:[['A',"Good morning, everyone. Today I'll walk you through our quarterly results.",'Bom dia a todos. Hoje vou apresentar nossos resultados trimestrais.'],['A','As you can see on this slide, sales went up by 12%.','Como vocês podem ver neste slide, as vendas subiram 12%.'],['B','What drove that increase?','O que impulsionou esse aumento?'],['A',"That's a great question. Mainly the new loyalty program.",'Ótima pergunta. Principalmente o novo programa de fidelidade.'],['A','To sum up, it was a strong quarter. Any questions?','Em resumo, foi um trimestre forte. Alguma pergunta?']],
+sims:[{lang:'pt',ctx:'Você vai abrir um seminário na faculdade.',o:[['Bom dia a todos. Hoje vou apresentar o nosso estudo, e dividi a fala em três partes.',1,'Cumprimenta, anuncia o tema e mostra a estrutura: o público sabe o que esperar.'],['Então… é… vou falar aí sobre o tema.',0,'Muletas e falta de estrutura passam insegurança.'],['Desculpa, não preparei muito.',0,'Começar se desculpando enfraquece a apresentação.']]},
+{lang:'en',ctx:"Someone asks a question you can't answer during your presentation.",o:[["That's a great question. I don't have the numbers here, but I'll follow up by email.",1,'Honesto e profissional: valoriza a pergunta e promete retorno.'],["I don't know.",0,'Correto, mas seco; ofereça um retorno.'],['Next question.',0,'Soa evasivo e rude.']]}]},
+
+{id:'viagens',t:'Viagens',ic:'plane',d:'Aeroporto, hotel e pedir informações.',
+voc:[['Fazer check-in','Check in'],['Cartão de embarque','Boarding pass'],['Bagagem de mão','Carry-on'],['Ida e volta','Round trip'],['Como chego a…?','How do I get to…?'],['Reserva','Reservation / booking']],
+dlg:[['A','Hi, I have a reservation under the name Silva.','Olá, tenho uma reserva no nome Silva.'],['B','Welcome! Can I see your ID, please?','Bem-vinda! Posso ver seu documento, por favor?'],['A','Sure. Is breakfast included?','Claro. O café da manhã está incluso?'],['B',"Yes, it's served from 6 to 10 am.",'Sim, é servido das 6h às 10h.'],['A','Great. And what time is check-out?','Ótimo. E qual é o horário do check-out?']],
+sims:[{lang:'en',ctx:"You're lost and want directions to the subway.",o:[['Excuse me, how do I get to the subway?',1,'Educado e natural: "how do I get to…".'],['Where stays the subway?',0,'Tradução de "onde fica"; em inglês é "Where is the subway?".'],['Subway?',0,'Compreensível, mas abrupto.']]},
+{lang:'pt',ctx:'No hotel, o ar-condicionado do quarto está quebrado.',o:[['Boa noite! O ar-condicionado do quarto 304 não está funcionando. Seria possível verificar ou trocar de quarto?',1,'Clara: informa o problema e o quarto, e propõe soluções.'],['Esse hotel é péssimo!',0,'Desabafo não resolve; descreva o problema.'],['Tem como ver um negócio lá?',0,'Vago: o atendente não sabe o que fazer.']]}]},
+
+{id:'compras',t:'Compras',ic:'bag',d:'Preços, tamanhos, trocas e reembolsos.',
+voc:[['Quanto custa?','How much is it?'],['Só estou olhando.',"I'm just browsing."],['Provador','Fitting room'],['Troca','Exchange'],['Reembolso','Refund'],['Está em promoção?','Is it on sale?']],
+dlg:[['A','Hi! Can I help you find anything?','Oi! Posso te ajudar a encontrar algo?'],['B',"I'm just browsing, thanks.",'Só estou olhando, obrigada.'],['B','Actually, do you have this in a medium?','Na verdade, vocês têm este em M?'],['A','Let me check… Yes, here you go. The fitting rooms are on the left.','Deixa eu ver… Sim, aqui está. Os provadores ficam à esquerda.'],['B','Thanks! Is it on sale?','Obrigada! Está em promoção?']],
+sims:[{lang:'en',ctx:'You want to return a shirt and get your money back.',o:[["Hi, I'd like to return this shirt and get a refund, please.",1,'"Return" e "refund" são exatamente as palavras certas.'],['I want to devolve this shirt.',0,'"Devolve" é falso cognato (transferir poder). Use "return".'],['Give me my money.',0,'Rude.']]},
+{lang:'pt',ctx:'O produto chegou com defeito e você liga para a loja.',o:[['Olá, comprei um fone no dia 10 e ele veio com defeito no lado esquerdo. Gostaria de saber como faço a troca.',1,'Dá data, produto, defeito e o pedido — o atendimento fica rápido.'],['Vocês me venderam um lixo.',0,'Agressivo; dificulta a solução.'],['Oi, tô com um problema.',0,'Começo ok, mas falta informação.']]}]},
+
+{id:'emocoes',t:'Sentimentos e emoções',ic:'heart',d:'Dizer como você se sente e acolher o outro.',
+voc:[['Estou chateada.',"I'm upset."],['Estou ansiosa.',"I'm nervous / anxious."],['Fico feliz por você!',"I'm happy for you!"],['Estou sobrecarregada.',"I'm overwhelmed."],['Tenho orgulho de você.',"I'm proud of you."],['Sinto muito.',"I'm sorry."]],
+dlg:[['A','Hey, are you okay? You seem a bit down.','Ei, tudo bem? Você parece meio pra baixo.'],['B',"Honestly, I'm a bit overwhelmed with work.",'Sinceramente, estou meio sobrecarregada com o trabalho.'],['A',"I'm sorry to hear that. Do you want to talk about it?",'Sinto muito. Quer conversar sobre isso?'],['B','Thanks. It helps just to say it out loud.','Obrigada. Só de falar em voz alta já ajuda.']],
+sims:[{lang:'en',ctx:'A friend tells you she got the job she wanted.',o:[["That's amazing! I'm so happy for you!",1,'Entusiasmado e natural.'],["I'm happy with you.",0,'"Happy with" é "satisfeita com"; para alegria pelo outro, use "happy for".'],['Okay.',0,'Frio para uma boa notícia.']]},
+{lang:'pt',ctx:'Um colega conta que está passando por um momento difícil.',o:[['Sinto muito que você esteja passando por isso. Se quiser conversar, estou aqui.',1,'Acolhe sem julgar e oferece apoio.'],['Ah, isso passa.',0,'Minimiza o que a pessoa sente.'],['Pior fui eu, que…',0,'Muda o foco para você.']]}]},
+
+{id:'mensagens',t:'Comunicação por mensagens',ic:'mail',d:'E-mails e chats claros, cordiais e objetivos.',
+voc:[['Só confirmando…','Just checking…'],['Segue em anexo.',"I've attached…"],['Fico no aguardo.','Looking forward to hearing from you.'],['Desculpa a demora.','Sorry for the late reply.'],['Qualquer dúvida, estou à disposição.','Let me know if you have any questions.'],['Atenciosamente','Best regards']],
+dlg:[['A','Hi Ana, just following up on the proposal I sent last week.','Oi, Ana, só retomando a proposta que enviei semana passada.'],['B',"Hi! Sorry for the late reply. I've reviewed it and it looks great.",'Oi! Desculpa a demora. Revisei e está ótima.'],['A','Thanks! Let me know if you have any questions.','Obrigada! Qualquer dúvida, estou à disposição.'],['B','Will do. Best regards, Ana.','Pode deixar. Atenciosamente, Ana.']],
+sims:[{lang:'pt',ctx:'Você precisa cobrar a resposta de um cliente que sumiu há uma semana.',o:[['Olá, Carlos! Retomando nossa conversa sobre a proposta: conseguiu avaliar? Fico à disposição para ajustar o que for preciso.',1,'Cobra com gentileza e abre espaço para continuar a conversa.'],['Carlos, cadê a resposta??',0,'Tom de cobrança agressiva.'],['Oi',0,'Mensagem sem conteúdo obriga a outra pessoa a perguntar "oi?".']]},
+{lang:'en',ctx:"You're sending a document by email.",o:[["Hi Mark, I've attached the report. Let me know if you have any questions.",1,'Direto e cordial: o padrão atual em e-mails americanos.'],['Follows attached the report.',0,'Tradução literal de "segue anexo"; não existe em inglês.'],['Report.',0,'Sem contexto.']]}]},
+
+{id:'problemas',t:'Resolução de problemas',ic:'bulb',d:'Investigar causas, propor saídas e assumir erros.',
+voc:[['Encontrar uma solução','Come up with a solution'],['O que está causando isso?',"What's causing it?"],['Plano B','Backup plan'],['Resolver de vez','Fix it for good'],['Vamos por partes.',"Let's take it one step at a time."],['Deu certo!','It worked!']],
+dlg:[['A',"The system crashed again. What's causing it?",'O sistema caiu de novo. O que está causando isso?'],['B',"Not sure yet. Let's take it one step at a time.",'Ainda não sei. Vamos por partes.'],['A',"Do we have a backup plan for today's orders?",'Temos um plano B para os pedidos de hoje?'],['B','Yes, we can process them manually until we fix it for good.','Sim, podemos processar manualmente até resolver de vez.']],
+sims:[{lang:'pt',ctx:'Você cometeu um erro que atrasou a entrega da equipe.',o:[['Errei no envio dos dados e isso atrasou a entrega. Já corrigi e criei uma checagem para não se repetir.',1,'Assume, explica e mostra a solução — isso gera confiança.'],['Isso acontece com todo mundo.',0,'Minimiza o impacto.'],['Não fui só eu.',0,'Defensivo; desvia do problema.']]},
+{lang:'en',ctx:'Your team is stuck on a problem. You propose:',o:[["Why don't we brainstorm a few options and pick the best one?",1,'"Why don\'t we…?" é uma sugestão natural e colaborativa.'],['We must to brainstorm.',0,'Depois de "must" não se usa "to".'],['You figure it out.',0,'Joga o problema para os outros.']]}]}
+];
+
+</script>
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const toD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dayNum=s=>Math.round(toD(s).getTime()/864e5);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const LV={1:'Básico',2:'Intermediário',3:'Avançado'};
+const CATS=['Comunicação','Trabalho','Estudos','Cotidiano','Emoções','Viagens','Outros'];
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
+
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',chat:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2l-3-2h-4"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',flame:'<path d="M12 3s5 4 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s0-3 0-6z"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',present:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 4-4"/>',plane:'<path d="M10 14l-7-3 2-2 7 1 5-5a2 2 0 0 1 3 3l-5 5 1 7-2 2-3-7-3 3v3l-2-1-1-2h3z"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11z"/>',plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',check:'<path d="M5 12l5 5 9-10"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Ouvir pronúncia de ${esc(t)}" title="Ouvir">${ic('sound')}</button>`;
+
+/* ---------- estado e salvamento ---------- */
+const KEY='expresse-se-v1';
+const blank=()=>({v:1,name:'',items:{},custom:[],gen:[],log:{},hist:[],daily:null,cat:{},errs:[],last:'portugues',chat:[],upd:0,updG:0});
+let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+PT.forEach(x=>x.lang='pt');EN.forEach(x=>x.lang='en');
+const C=(window.claude&&typeof window.claude.use==='function')?window.claude:null;
+const refs={};const W={estado:{busy:0,again:0},gerado:{busy:0,again:0}};
+let cloud=false;
+function setSync(ok){cloud=ok;const e=$('#sync');if(e)e.textContent=ok?'Progresso salvo na sua conta — continue de qualquer dispositivo.':'Progresso salvo neste navegador.'}
+function save(gen){S.upd=Date.now();if(gen)S.updG=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ clearTimeout(save.t);save.t=setTimeout(()=>{pushDoc('estado');if(save.g){save.g=0;pushDoc('gerado')}},1200);if(gen)save.g=1}
+async function pushDoc(k){const ref=refs[k];if(!ref)return;const w=W[k];if(w.busy){w.again=1;return}w.busy=1;
+ try{const body=k==='gerado'?{json:JSON.stringify(S.gen),upd:S.updG||0}:{json:JSON.stringify(Object.assign({},S,{gen:undefined})),upd:S.upd||0};await ref.set(body);setSync(true)}catch(e){setSync(false)}
+ w.busy=0;if(w.again){w.again=0;pushDoc(k)}}
+async function initCloud(){if(!C)return;try{
+ const db=await C.use('db');const user=await C.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
+ const col=db.collection('data/users/'+id);refs.estado=col.doc('estado');refs.gerado=col.doc('gerado');
+ const tm=new Promise((_,r)=>setTimeout(()=>r('timeout'),10000));
+ const [a,b]=await Promise.race([Promise.all([refs.estado.get(),refs.gerado.get()]),tm]);
+ let changed=false;
+ if(a.exists){const d=a.data();if(d&&d.json&&(d.upd||0)>(S.upd||0)){const g=S.gen;S=Object.assign(blank(),JSON.parse(d.json));S.gen=g;changed=true}else if((S.upd||0)>(d.upd||0))pushDoc('estado')}else if(S.upd)pushDoc('estado');
+ if(b.exists){const d=b.data();if(d&&d.json&&(d.upd||0)>(S.updG||0)){S.gen=JSON.parse(d.json)||[];S.updG=d.upd;changed=true}else if((S.updG||0)>(d.upd||0))pushDoc('gerado')}else if(S.gen.length)pushDoc('gerado');
+ if(changed){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+ setSync(true)}catch(e){setSync(false)}}
+
+/* ---------- IA e áudio ---------- */
+const aiP=C?C.use('sample').catch(()=>null):Promise.resolve(null);
+let AIOK=null;aiP.then(a=>{AIOK=!!a;render()});
+let TTS=null;if(C)C.use('tts').then(t=>{TTS=t}).catch(()=>{});
+async function speak(t){
+ if(TTS){try{await TTS.speak(t,{language:'en',rate:.9});return}catch(e){const c=e&&e.code;if(c==='not_granted')TTS=null;else if(c==='busy'||c==='rate_limited'){toast('Áudio ocupado. Tente de novo em instantes.');return}else if(c==='viewer_stopped'||c==='stopped')return}}
+ try{if(!('speechSynthesis' in window))throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Áudio indisponível neste dispositivo.')}}
+async function ai(){const a=await aiP;if(!a){toast('O professor com IA funciona quando o app é aberto no Claude.');return null}return a}
+function aiErr(e){if(e&&e.code==='rate_limited')return 'Muitas perguntas seguidas. Espere um minutinho e tente de novo.';if(e&&e.code==='not_granted')return 'O acesso ao professor com IA foi desativado neste app.';return 'Não consegui falar com o professor agora. Tente novamente.'}
+
+/* ---------- catálogo e revisão espaçada ---------- */
+const catalog=()=>[...PT,...EN,...S.gen,...S.custom];
+const byId=id=>catalog().find(x=>x.id===id);
+const INT=[0,1,3,7,14,30,60];
+function itm(id){return S.items[id]||(S.items[id]={box:0,ok:0,err:0})}
+function track(kind,o={}){const d=today();const L=S.log[d]||(S.log[d]={study:0,ex:0,ok:0,err:0,rev:0});L[kind]=(L[kind]||0)+1;
+ if(o.ok===true)L.ok++;if(o.ok===false)L.err++;
+ if(o.cat&&typeof o.ok==='boolean'){const c=S.cat[o.cat]||(S.cat[o.cat]={ok:0,err:0});o.ok?c.ok++:c.err++}
+ if(o.txt){S.hist.unshift({ts:Date.now(),txt:o.txt});if(S.hist.length>150)S.hist.length=150}save()}
+function learn(id){const it=itm(id),x=byId(id);if(!it.learned){it.learned=today();it.box=Math.max(it.box,1);it.due=addDays(today(),1);track('study',{txt:`Aprendeu “${x?x.w:id}”`})}else save()}
+function grade(id,ok){const it=itm(id);if(!it.learned)it.learned=today();if(ok){it.box=Math.min((it.box||0)+1,6);it.ok++}else{it.box=1;it.err++}it.due=addDays(today(),ok?INT[it.box]:1);it.last=today()}
+const isLearned=id=>!!(S.items[id]&&S.items[id].learned);
+const dueList=()=>catalog().filter(x=>{const s=S.items[x.id];return s&&s.learned&&s.due&&s.due<=today()});
+const learnedCount=l=>catalog().filter(x=>x.lang===l&&isLearned(x.id)).length;
+const active=d=>{const L=S.log[d];return L&&(L.study+L.ex+L.rev)>0};
+function streak(){let d=today(),n=0;if(!active(d))d=addDays(d,-1);while(active(d)){n++;d=addDays(d,-1)}return n}
+function accuracy(){let ok=0,er=0;for(const k in S.log){ok+=S.log[k].ok||0;er+=S.log[k].err||0}return ok+er?Math.round(ok/(ok+er)*100):null}
+const mastery=b=>b>=5?'Dominado':b>=4?'Bom':b>=2?'Em progresso':'Iniciante';
+const dots=b=>`<span class="dots" title="${mastery(b)}">${[1,2,3,4,5].map(i=>`<i class="${b>=i?'f':''}"></i>`).join('')}</span>`;
+
+/* ---------- interface ---------- */
+const NAV=[['inicio','Início','home'],['portugues','Português','book'],['english','English','globe'],['situacoes','Situações','chat'],['vocabulario','Meu vocabulário','bookmark'],['exercicios','Exercícios','pencil'],['progresso','Meu progresso','chart'],['professor','Professor IA','spark']];
+const UI={pt:{tab:'palavras',lvl:0,q:''},en:{tab:'words',lvl:0,q:''},sit:null,simQ:{},v:{lang:'all',cat:'all',lvl:0,q:''},add:false,dq:null,rv:null,ses:null,exLang:'mix',other:{pt:{txt:'',res:null,busy:false},en:{txt:'',res:null,busy:false}},chatBusy:false,tr:true};
+const QREG={};
+let view='inicio';
+function route(){const prev=view;const h=(location.hash||'').slice(1);view=['inicio','desafio','revisao',...NAV.map(n=>n[0])].includes(h)?h:'inicio';
+ if(!['inicio','desafio','revisao'].includes(view)&&S.last!==view){S.last=view;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ if(view==='revisao'&&prev!=='revisao')UI.rv=null;
+ render();window.scrollTo(0,0)}
+function navHTML(){return `<div class="brand"><i>E</i>Expresse-se</div>`+NAV.map(([k,t,i])=>`<a href="#${k}" class="${view===k||(view==='desafio'&&k==='inicio')||(view==='revisao'&&k==='vocabulario')?'on':''}">${ic(i)}<span>${t}</span></a>`).join('')+`<p class="sync" id="sync">${cloud?'Progresso salvo na sua conta — continue de qualquer dispositivo.':'Progresso salvo neste navegador.'}</p>`}
+function render(){$('#nav').innerHTML=navHTML();const f={inicio:vHome,desafio:vDaily,revisao:vReview,portugues:vPT,english:vEN,situacoes:vSit,vocabulario:vVoc,exercicios:vEx,progresso:vProg,professor:vProf}[view];$('#main').innerHTML=f();if(view==='professor'){const c=$('#chatbox');if(c)c.scrollTop=c.scrollHeight}}
+
+/* ---------- Início ---------- */
+function plan(){if(S.daily&&S.daily.date===today())return S.daily;
+ const p=l=>catalog().filter(x=>x.lang===l&&!x.custom&&x.syn&&!isLearned(x.id)).sort((a,b)=>(a.lvl||2)-(b.lvl||2)).slice(0,5).map(x=>x.id);
+ S.daily={date:today(),pt:p('pt'),en:p('en'),step:0,i:0};UI.dq=null;UI.rv=null;return S.daily}
+function greet(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+function wod(l){const L=l==='pt'?PT:EN;return L[(dayNum(today())+(l==='en'?7:0))%L.length]}
+function weekData(){const t=today(),dow=(toD(t).getDay()+6)%7;const lab=['S','T','Q','Q','S','S','D'];return lab.map((l,i)=>{const d=addDays(t,i-dow);const L=S.log[d];return {l,d,v:L?(L.study+L.ex+L.rev):0,today:d===t}})}
+function vHome(){const P=plan(),st=Math.min(P.step,5),due=dueList().length,acc=accuracy();
+ const wp=wod('pt'),we=wod('en');const wk=weekData(),mx=Math.max(4,...wk.map(x=>x.v));
+ const C2=2*Math.PI*52;
+ const pend=[];
+ if(P.step<5)pend.push([`Desafio diário: ${['palavras em português','palavras em inglês','exercício de português','exercício de inglês','revisão'][P.step]}`, `Etapa ${P.step+1} de 5`,'#desafio','Continuar']);
+ if(due)pend.push([`${due} ${due===1?'palavra para revisar':'palavras para revisar'}`,'Revisão espaçada','#revisao','Revisar']);
+ if(!pend.length)pend.push(['Tudo em dia por hoje!','Que tal uma sessão extra de exercícios?','#exercicios','Praticar']);
+ return `<section class="hero"><div style="position:relative;z-index:1">
+ <p class="muted">${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</p>
+ <h1 style="margin:6px 0 10px">${greet()}${S.name?', '+esc(S.name):''}!</h1>
+ <p style="max-width:46ch;color:#dfe8dc">${P.step>=5?'Desafio de hoje concluído. Revise o que aprendeu ou explore uma situação nova.':'Seu desafio de hoje leva de 10 a 15 minutos: 5 palavras em português, 5 em inglês, dois exercícios e uma revisão.'}</p>
+ ${S.name?'':`<form class="namef" data-form="name"><input type="text" name="n" placeholder="Como você gostaria de ser chamado(a)?" aria-label="Seu nome" maxlength="40"><button class="btn sun sm">Salvar</button></form>`}
+ <div class="row mt"><button class="btn sun" data-act="continue">Continuar de onde parou ${ic('arrow')}</button></div></div>
+ <div class="ringw"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#EFCB6A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-st/5)}"/></svg><b>${st}/5<small>etapas do desafio</small></b></div></div></section>
+ <div class="grid g2 mt">
+  <div class="wod pt"><span class="tag">Palavra do dia</span><h2>${esc(wp.w)}</h2><p>${esc(wp.mean)}</p><div class="altc mt2">${wp.syn.slice(0,4).map(s=>`<span>${esc(s[0])}</span>`).join('')}</div><button class="btn ghost sm mt2" data-open="${wp.id}">Ver detalhes</button></div>
+  <div class="wod en"><span class="tag en">Word of the day</span><div class="row"><h2>${esc(we.w)}</h2>${sayBtn(we.w)}</div><p class="ph">${esc(we.ph)}</p><p class="tr">${esc(we.pt)}</p><p class="mt2">${esc(we.ex[0][0])}</p><button class="btn ghost sm mt2" data-open="${we.id}">See details</button></div>
+ </div>
+ <div class="grid g4 mt">
+  <div class="card stat"><span class="lab">Palavras em português</span><b>${learnedCount('pt')}</b></div>
+  <div class="card stat"><span class="lab">Words in English</span><b>${learnedCount('en')}</b></div>
+  <div class="card stat"><span class="lab">Dias seguidos</span><b>${streak()}</b></div>
+  <div class="card stat"><span class="lab">Taxa de acertos</span><b>${acc==null?'—':acc+'%'}</b></div>
+ </div>
+ <div class="grid g2 mt">
+  <div class="card"><div class="row sp"><h3>Progresso semanal</h3><span class="muted small">atividades por dia</span></div>
+   <div class="bars mt">${wk.map(x=>`<div><i class="${x.today?'today':''}" style="height:${x.v?Math.max(8,x.v/mx*100):3}%" title="${x.v} atividades"></i><span>${x.l}</span></div>`).join('')}</div>
+   ${wk.every(x=>!x.v)?'<p class="muted small mt2">As barras aparecem conforme você estuda.</p>':''}</div>
+  <div class="card"><h3>Atividades pendentes</h3><ul class="pend mt2">${pend.map(p=>`<li><div><b>${esc(p[0])}</b><p class="muted small">${esc(p[1])}</p></div><a class="btn sm" href="${p[2]}">${p[3]}</a></li>`).join('')}</ul></div>
+ </div>`}
+
+/* ---------- Ficha de palavra ---------- */
+function wordHTML(x,study){const en=x.lang==='en',st=S.items[x.id];
+ let h=`<div class="row"><span class="tag ${en?'en':''}">${en?'English':'Português'}</span>${x.lvl?`<span class="tag g">${LV[x.lvl]}</span>`:''}${x.cat?`<span class="tag g">${esc(x.cat)}</span>`:''}${x.custom?'<span class="tag g">Adicionada por você</span>':''}${x.gen?'<span class="tag g">Criada pelo professor</span>':''}</div>
+ <div class="row mt2"><h2 class="word">${esc(x.w)}</h2>${en?sayBtn(x.w):''}</div>`;
+ if(en&&x.ph)h+=`<p class="ph">Pronúncia: ${esc(x.ph)}</p>`;
+ if(en&&x.pt)h+=`<p class="tr mt2">${esc(x.pt)}</p>`;
+ if(x.mean)h+=`<p class="mt2" style="font-size:17px">${esc(x.mean)}</p>`;
+ if(x.ex&&x.ex.length)h+=`<div class="sec"><h4>${en?'Exemplos':'Exemplos de uso'}</h4><div class="ex">${x.ex.map(e=>Array.isArray(e)?`<div class="row"><div style="border:0;padding:0;background:none;flex:1"><b>${esc(e[0])}</b><p class="muted small">${esc(e[1])}</p></div>${sayBtn(e[0])}</div>`:`<div>${esc(e)}</div>`).join('')}</div></div>`;
+ if(x.syn&&x.syn.length)h+=`<div class="sec"><h4>${en?'Outras maneiras de dizer — e a diferença entre elas':'Sinônimos e a diferença entre eles'}</h4><ul class="syn">${x.syn.map(s=>`<li><b>${esc(s[0])}</b>${en?sayBtn(s[0]):''}${s[1]?`<span>${esc(s[1])}</span>`:''}</li>`).join('')}</ul></div>`;
+ if(x.amb)h+=`<div class="sec"><h4>Em diferentes ambientes</h4><div class="amb">${x.amb.map(a=>`<div><span>${esc(a[0])}</span><p>${esc(a[1])}</p></div>`).join('')}</div></div>`;
+ if(x.when)h+=`<div class="sec"><h4>Quando se usa</h4><p>${esc(x.when)}</p></div>`;
+ if(x.alt)h+=`<div class="sec"><h4>Outras formas de construir a frase</h4><div class="altc">${x.alt.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`;
+ if(!study){h+=`<div class="row mt">${st&&st.learned?`<span class="tag">No seu vocabulário · ${mastery(st.box)}</span> ${dots(st.box)}`:`<button class="btn" data-act="learn" data-id="${x.id}">${ic('bookmark')} Salvar no meu vocabulário</button>`}
+ ${x.custom?`<button class="btn ghost sm" data-act="delcustom" data-id="${x.id}">Excluir palavra</button>`:''}
+ <button class="btn ghost sm" data-act="askprof" data-w="${esc(x.w)}" data-l="${x.lang}">${ic('spark')} Perguntar ao professor</button></div>`}
+ return h}
+function openSheet(h){$('#sheetc').innerHTML=h;$('#sheet').classList.add('on');$('#sheet .panel').scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on')}
+
+/* ---------- Desafio diário ---------- */
+const STEPN=['Português','English','Exercício PT','Exercise EN','Revisão'];
+function vDaily(){const P=plan();
+ let h=`<div class="row sp"><div><span class="lab">Desafio diário</span><h1>Seu ritual de hoje</h1></div><a class="btn ghost sm" href="#inicio">Voltar ao início</a></div>
+ <div class="steps">${STEPN.map((n,i)=>`<span class="${i<P.step?'ok':i===P.step?'on':''}">${i<P.step?'✓ ':''}${n}</span>`).join('')}</div>`;
+ if(P.step<2){const l=P.step?'en':'pt',list=P[l];
+  if(!list.length){return h+`<div class="card"><h3>Você já estudou todas as palavras ${l==='pt'?'em português':'em inglês'} disponíveis</h3><p class="mt2">O professor pode criar 5 palavras novas para você, no mesmo formato das lições.</p>${genBox(l)}<div class="row mt"><button class="btn ghost" data-act="dskip">Pular esta etapa</button></div></div>`}
+  const x=byId(list[P.i]);if(!x){P.i++;if(P.i>=list.length){P.step++;P.i=0}save();return vDaily()}
+  h+=`<div class="row sp"><span class="muted">${l==='pt'?'Palavra':'Word'} ${P.i+1} de ${list.length}</span><div class="prog" style="width:160px"><i style="width:${(P.i)/list.length*100}%"></i></div></div>
+  <div class="card mt2">${wordHTML(x,true)}<div class="row mt"><button class="btn" data-act="dnext" data-id="${x.id}">${ic('check')} Entendi — ${P.i+1<list.length?'próxima':'concluir etapa'}</button></div></div>`;
+  if(list.length<5&&P.i===0)h+=`<p class="muted small mt2">Restam poucas palavras inéditas ${l==='pt'?'em português':'em inglês'}. Ao terminar, o professor pode criar novas para você.</p>`;
+  return h}
+ if(P.step<4){const l=P.step===2?'pt':'en';
+  if(!UI.dq||UI.dq.step!==P.step){const ids=P[l].length?P[l]:catalog().filter(x=>x.lang===l&&x.q).map(x=>x.id);const x=byId(pick(ids.filter(i=>{const z=byId(i);return z&&z.q}))||'')||pick((l==='pt'?PT:EN));UI.dq=Object.assign(qFrom(x),{step:P.step});}
+  QREG.d=UI.dq;
+  return h+`<div class="card">${qHTML(UI.dq,'d')}${UI.dq.ans!=null?`<div class="row mt"><button class="btn" data-act="dstep">Continuar ${ic('arrow')}</button></div>`:''}</div>`}
+ if(P.step===4){if(!UI.rv||UI.rv.src!=='d'){const d=dueList().filter(x=>!P.pt.includes(x.id)&&!P.en.includes(x.id));UI.rv={src:'d',list:shuf(d).slice(0,5).map(x=>x.id),i:0,show:false,ok:0}}
+  if(!UI.rv.list.length)return h+`<div class="card"><h3>Nada pendente para revisar hoje</h3><p class="mt2">A revisão espaçada traz de volta cada palavra no momento certo: 1, 3, 7, 14 e 30 dias depois de aprendida. As palavras de hoje voltam amanhã.</p><div class="row mt"><button class="btn" data-act="dstep">Concluir desafio ${ic('check')}</button></div></div>`;
+  return h+flashHTML(UI.rv,'d')}
+ const acc=accuracy();
+ return h+`<div class="card" style="text-align:center;padding:36px"><h2>Desafio concluído!</h2><p class="mt2">Você estudou ${P.pt.length+P.en.length} palavras novas hoje. Sequência atual: <b>${streak()} ${streak()===1?'dia':'dias'}</b>${acc!=null?` · taxa de acertos geral: <b>${acc}%</b>`:''}.</p>
+ <div class="row mt" style="justify-content:center"><a class="btn" href="#exercicios">Praticar mais</a><a class="btn ghost" href="#situacoes">Explorar situações</a><a class="btn ghost" href="#progresso">Ver progresso</a></div></div>`}
+function genBox(l){if(AIOK===false)return `<p class="ai-off mt2">A criação de palavras usa o professor com IA, disponível quando o app é aberto no Claude. Enquanto isso, você pode adicionar palavras manualmente em Meu vocabulário.</p>`;
+ return `<div class="row mt"><button class="btn sun" data-act="gen" data-l="${l}" ${UI.genBusy?'disabled':''}>${UI.genBusy?'<span class="spin"></span> Criando palavras…':ic('spark')+' Criar 5 palavras novas'}</button></div>`}
+
+/* ---------- Flashcards de revisão ---------- */
+function flashHTML(R,ns){const x=byId(R.list[R.i]);if(!x){return ''}const en=x.lang==='en';
+ return `<div class="row sp"><span class="muted">Revisão ${R.i+1} de ${R.list.length}</span><div class="prog" style="width:160px"><i style="width:${R.i/R.list.length*100}%"></i></div></div>
+ <div class="card mt2 flash"><span class="tag ${en?'en':''}">${en?'English':'Português'}</span><div class="row" style="justify-content:center"><h2 class="word">${esc(x.w)}</h2>${en?sayBtn(x.w):''}</div>
+ ${R.show?`<p class="tr">${esc(en?x.pt:'')}</p><p style="max-width:52ch">${esc(x.mean||'')}</p>${x.syn&&x.syn.length?`<div class="altc" style="justify-content:center">${x.syn.slice(0,4).map(s=>`<span>${esc(s[0])}</span>`).join('')}</div>`:''}
+ <div class="row mt" style="justify-content:center"><button class="btn ghost" data-act="rv" data-ns="${ns}" data-ok="0">Não lembrei</button><button class="btn" data-act="rv" data-ns="${ns}" data-ok="1">Lembrei</button></div>`
+ :`<p class="muted">Você lembra o significado e pelo menos uma alternativa?</p><button class="btn sun mt2" data-act="rvshow" data-ns="${ns}">Mostrar resposta</button>`}</div>`}
+function vReview(){if(!UI.rv||UI.rv.src!=='v'){UI.rv={src:'v',list:shuf(dueList()).slice(0,20).map(x=>x.id),i:0,show:false,ok:0}}
+ const R=UI.rv;let h=`<div class="row sp"><div><span class="lab">Revisão espaçada</span><h1>Hora de relembrar</h1></div><a class="btn ghost sm" href="#vocabulario">Voltar</a></div>`;
+ if(!R.list.length)return h+`<div class="empty mt">Nenhuma palavra para revisar agora. As palavras voltam automaticamente 1, 3, 7, 14 e 30 dias depois de aprendidas.</div>`;
+ if(R.i>=R.list.length)return h+`<div class="card mt" style="text-align:center"><h2>Revisão concluída</h2><p class="mt2">Você lembrou de ${R.ok} de ${R.list.length}. As que você esqueceu voltam amanhã.</p><div class="row mt" style="justify-content:center"><a class="btn" href="#inicio">Início</a><a class="btn ghost" href="#exercicios">Exercícios</a></div></div>`;
+ return h+'<div class="mt">'+flashHTML(R,'v')+'</div>'}
+
+/* ---------- Exercícios ---------- */
+function qFrom(x){return {kind:'mc',tag:(x.lang==='pt'?'Português':'English')+' · Palavra certa para a situação',prompt:x.q.s,opts:shuf(x.q.o.map((o,i)=>({t:o,ok:i===x.q.a}))),why:x.q.why,id:x.id,cat:x.cat,label:x.w}}
+const TYPES=[['situacao','Palavra certa para a situação','Escolha a palavra que melhor se encaixa no contexto.','pencil'],['sinonimo','Identifique o sinônimo','Reconheça palavras que podem substituir outra.','swap'],['diferenca','Qual é a diferença?','Ligue a descrição de uso à palavra certa.','bulb'],['associar','Associe palavras e significados','Forme pares entre palavras e sentidos.','check'],['dialogo','Complete o diálogo','Escolha a melhor resposta em situações reais.','chat'],['natural','Natural ou tradução literal?','Evite traduções ao pé da letra no inglês.','globe'],['reformular','Reformule a frase','Reescreva com mais precisão — o professor corrige.','refresh'],['criar','Crie sua própria frase','Use uma palavra nova num contexto seu — o professor corrige.','spark']];
+function mkQ(t,L,used){
+ if(t==='natural')L='en';
+ let items=catalog().filter(x=>x.lang===L&&!x.custom&&x.syn&&x.syn.length>=4&&x.q);
+ if(t==='reformular'&&L==='pt')items=items.filter(x=>x.inf);
+ const fresh=items.filter(x=>!used.has(x.id));const x=pick(fresh.length?fresh:items);
+ const tg=(L==='pt'?'Português':'English')+' · ';
+ if(t==='situacao'){used.add(x.id);return qFrom(x)}
+ if(t==='sinonimo'){used.add(x.id);const s=pick(x.syn);const bad=new Set([x.w,...x.syn.map(z=>z[0])]);const others=[];
+  for(const o of shuf(items.filter(z=>z.id!==x.id))){const c=shuf(o.syn).find(z=>!bad.has(z[0])&&!others.some(q=>q.t===z[0]));if(c){others.push({t:c[0],ok:false,why:`“${c[0]}” é uma alternativa para “${o.w}”: ${c[1]}`});if(others.length===3)break}}
+  return {kind:'mc',tag:tg+'Sinônimos',prompt:`Qual destas palavras pode substituir “${x.w}” em algum contexto?`,sub:L==='en'?`(${x.pt})`:'',opts:shuf([{t:s[0],ok:true},...others]),why:`“${s[0]}”: ${s[1]}`,id:x.id,cat:x.cat,label:x.w}}
+ if(t==='diferenca'){used.add(x.id);const four=shuf(x.syn).slice(0,4),c=four[0];
+  return {kind:'mc',tag:tg+'Diferenças',prompt:`Entre as alternativas para “${x.w}”, qual corresponde a esta descrição?`,sub:`“${c[1]}”`,opts:shuf(four.map((s,i)=>({t:s[0],ok:!i,why:i?`“${s[0]}”: ${s[1]}`:''}))),why:`“${c[0]}”: ${c[1]}`,id:x.id,cat:x.cat,label:x.w}}
+ if(t==='associar'){const pairs=[];const seen=new Set();
+  for(const o of shuf(items)){if(pairs.length===4)break;if(L==='en'){if(seen.has(o.w))continue;seen.add(o.w);pairs.push([o.w,o.pt,o.id])}else{const s=shuf(o.syn).find(z=>!seen.has(z[0]));if(!s)continue;seen.add(s[0]);pairs.push([s[0],s[1],o.id])}}
+  return {kind:'match',tag:tg+'Associação',prompt:L==='en'?'Associe cada palavra à tradução.':'Associe cada palavra ao seu sentido.',pairs,right:shuf(pairs.map((p,i)=>i)),sel:null,done:[],miss:0,cat:pairs[0]?byId(pairs[0][2]).cat:'',label:'associação'}}
+ if(t==='dialogo'){const all=[];SIT.forEach(s=>s.sims.forEach((m,k)=>{if(m.lang===L)all.push([s,m,k])}));const fr=all.filter(a=>!used.has(a[0].id+a[2]+L));const [s,m,k]=pick(fr.length?fr:all);used.add(s.id+k+L);
+  return simQ(s,m)}
+ if(t==='natural'){const c=pick(CMP.filter(z=>!used.has(z.id)).length?CMP.filter(z=>!used.has(z.id)):CMP);used.add(c.id);const o2=shuf(CMP.filter(z=>z.id!==c.id)).slice(0,2);
+  return {kind:'mc',tag:'PT ⇄ EN · Natural ou literal?',prompt:`Como dizer “${c.pt}” de forma natural em inglês?`,opts:shuf([{t:c.en,ok:true},{t:c.trap[0],ok:false,why:c.trap[1]},...o2.map(o=>({t:o.en,ok:false,why:`Essa frase equivale a “${o.pt}”.`}))]),why:c.works,cat:'PT ⇄ EN',label:c.pt,say:c.en}}
+ if(t==='reformular'){if(L==='pt'){used.add(x.id);return {kind:'write',tag:tg+'Reformulação',prompt:'Reescreva a frase de um jeito mais profissional, como você diria numa reunião ou num e-mail.',sub:x.inf,hint:`Dica: experimente ${x.syn.slice(0,3).map(s=>'“'+s[0]+'”').join(', ')}.`,task:`Reescrever em português brasileiro, em registro profissional, a frase informal: «${x.inf}». Palavra-foco: "${x.w}" (alternativas: ${x.syn.map(s=>s[0]).join(', ')}).`,model:((x.amb||[]).find(a=>a[0]==='Trabalho')||(x.amb||[])[0]||['',x.alt&&x.alt[0]||x.syn[0][0]])[1],modelNote:'Exemplo de frase profissional com a mesma palavra-foco (não é a única resposta certa):',id:x.id,cat:x.cat,label:x.w,lang:'pt'}}
+  const c=pick(CMP);return {kind:'write',tag:'English · Reformulação',prompt:`Esta frase é uma tradução literal de “${c.pt}”. Reescreva em inglês natural.`,sub:c.trap[0],hint:'Dica: pense em como um falante nativo diria isso no dia a dia.',task:`Reescrever em inglês americano natural a frase literal «${c.trap[0]}», que tenta dizer «${c.pt}».`,model:c.en,modelNote:'Uma forma natural:',cat:'PT ⇄ EN',label:c.pt,lang:'en'}}
+ if(t==='criar'){used.add(x.id);const s=pick(x.syn.slice(0,4)),ctx=pick(['no trabalho','na faculdade','numa conversa com amigos','numa mensagem ou e-mail']);
+  return {kind:'write',tag:tg+'Produção',prompt:`Escreva uma frase sua usando “${s[0]}” ${ctx}.`,sub:'',hint:`Lembre: ${s[1]}`,task:`Escrever uma frase original em ${L==='pt'?'português brasileiro':'inglês americano'} usando corretamente "${s[0]}" (${s[1]}) ${ctx}.`,model:x.ex&&x.ex[0]?(Array.isArray(x.ex[0])?x.ex[0][0]:x.ex[0]):s[0],modelNote:'Um exemplo da lição (com a palavra principal):',id:x.id,cat:x.cat,label:s[0],lang:L}}
+ return qFrom(x)}
+function simQ(s,m){return {kind:'mc',tag:'Situação · '+s.t,prompt:m.ctx,sub:m.lang==='en'?'Escolha a resposta mais natural em inglês.':'Escolha a resposta mais adequada.',opts:shuf(m.o.map(o=>({t:o[0],ok:!!o[1],why:o[2]}))),why:m.o.find(o=>o[1])[2],cat:s.t,label:s.t}}
+function qHTML(q,ns){QREG[ns]=q;
+ let h=`<div class="q"><span class="tag g">${esc(q.tag)}</span><h3 class="qp">${esc(q.prompt)}</h3>${q.sub?`<p class="qs">${esc(q.sub)}</p>`:''}`;
+ if(q.kind==='mc'){h+=`<div class="opts">${q.opts.map((o,i)=>{const c=q.ans==null?'':o.ok?'right':q.ans===i?'wrong':'dim';return `<button class="opt ${c}" data-act="ans" data-ns="${ns}" data-i="${i}" ${q.ans!=null?'disabled':''}>${esc(o.t)}</button>`}).join('')}</div>`;
+  if(q.ans!=null){const ch=q.opts[q.ans],cor=q.opts.find(o=>o.ok);h+=`<div class="fb ${ch.ok?'ok':'no'}"><h4>${ch.ok?'Isso mesmo!':'Ainda não — veja por quê'}</h4>${!ch.ok&&ch.why?`<p><b>Sua escolha:</b> ${esc(ch.why)}</p>`:''}<p>${ch.ok?'':'<b>Resposta:</b> '+esc(cor.t)+' — '}${esc(q.why||cor.why||'')}</p>${q.say?`<div class="row">${sayBtn(q.say)}<span class="small muted">Ouvir a frase natural</span></div>`:''}</div>`}}
+ else if(q.kind==='match'){const done=new Set(q.done);
+  h+=`<div class="match"><div class="col">${q.pairs.map((p,i)=>`<button class="mb ${done.has(i)?'done':''} ${q.sel===i?'sel':''}" data-act="ml" data-ns="${ns}" data-i="${i}" ${done.has(i)||q.ans!=null?'disabled':''}><b>${esc(p[0])}</b></button>`).join('')}</div>
+  <div class="col">${q.right.map(i=>`<button class="mb ${done.has(i)?'done':''} ${q.flash===i?'err':''}" data-act="mr" data-ns="${ns}" data-i="${i}" ${done.has(i)||q.ans!=null?'disabled':''}>${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+  if(q.msg&&q.ans==null)h+=`<p class="fb no small" style="margin-top:12px">${esc(q.msg)}</p>`;
+  if(q.ans!=null)h+=`<div class="fb ${q.miss?'no':'ok'}"><h4>${q.miss?`Concluído com ${q.miss} ${q.miss===1?'tentativa errada':'tentativas erradas'}`:'Perfeito, nenhum erro!'}</h4>${q.pairs.map(p=>`<p><b>${esc(p[0])}</b> — ${esc(p[1])}</p>`).join('')}</div>`}
+ else if(q.kind==='write'){
+  if(q.ans==null&&!q.res&&!q.self){h+=`<p class="muted small mt2">${esc(q.hint)}</p><textarea id="w-${ns}" class="mt2" placeholder="Escreva aqui…" aria-label="Sua resposta">${esc(q.draft||'')}</textarea>
+   <div class="row mt2"><button class="btn" data-act="wcheck" data-ns="${ns}" ${q.busy?'disabled':''}>${q.busy?'<span class="spin"></span> O professor está corrigindo…':ic('spark')+' Corrigir com o professor'}</button><button class="btn ghost sm" data-act="wselfgo" data-ns="${ns}">Comparar com um exemplo</button></div>${q.err?`<p class="ai-off mt2">${esc(q.err)}</p>`:''}`}
+  else if(q.res){const r=q.res;h+=`<div class="fb ${r.correto?'ok':'no'}"><h4>${esc(r.avaliacao||(r.correto?'Muito bem!':'Quase lá!'))}</h4><p><b>Você escreveu:</b> ${esc(q.draft)}</p>${r.versao_melhorada?`<p><b>Versão sugerida:</b> ${esc(r.versao_melhorada)}</p>`:''}${r.explicacao?`<p>${esc(r.explicacao)}</p>`:''}${Array.isArray(r.outras_formas)&&r.outras_formas.length?`<p><b>Outras formas:</b> ${r.outras_formas.map(esc).join(' · ')}</p>`:''}</div>`}
+  else if(q.self){h+=`<div class="fb ok" style="background:var(--bg)"><p><b>Você escreveu:</b> ${esc(q.draft||'(em branco)')}</p><p class="muted">${esc(q.modelNote)}</p><p><b>${esc(q.model)}</b></p>${q.ans==null?`<p>Compare com calma. A sua frase cumpre a tarefa?</p><div class="row"><button class="btn sm" data-act="wself" data-ns="${ns}" data-ok="1">Sim, ficou boa</button><button class="btn ghost sm" data-act="wself" data-ns="${ns}" data-ok="0">Preciso revisar</button></div>`:''}</div>`}}
+ return h+'</div>'}
+function record(q,ok){if(q.id)grade(q.id,ok);if(!ok){S.errs.unshift({w:q.label,ts:Date.now()});if(S.errs.length>20)S.errs.length=20}
+ track('ex',{ok,cat:q.cat,txt:`${ok?'Acertou':'Errou'} um exercício (${q.label})`});if(q.after)q.after(ok)}
+function vEx(){const s=UI.ses;
+ if(!s)return `<span class="lab">Exercícios</span><h1>Praticar faz a palavra virar sua</h1><p class="muted mt2">Cada sessão tem 5 atividades. As correções explicam o porquê, e cada resposta alimenta a sua revisão espaçada.</p>
+ <div class="tabs">${[['mix','Os dois idiomas'],['pt','Português'],['en','English']].map(([k,t])=>`<button class="chip ${UI.exLang===k?'on':''}" data-act="exlang" data-l="${k}">${t}</button>`).join('')}</div>
+ <button class="card" data-act="start" data-t="mix" style="width:100%;text-align:left;display:flex;gap:16px;align-items:center;background:var(--sun2);cursor:pointer"><span style="flex:1"><h3>Sessão rápida</h3><p class="muted">Um pouco de cada tipo de atividade. O jeito mais fácil de começar.</p></span>${ic('arrow')}</button>
+ <div class="grid auto mt">${TYPES.map(([k,t,d,i])=>{const dis=k==='natural'&&UI.exLang==='pt';return `<button class="tcard" data-act="start" data-t="${k}" ${dis?'disabled style="opacity:.5"':''}>${ic(i)}<h3>${t}</h3><p class="muted small">${dis?'Disponível em English ou nos dois idiomas.':d}</p></button>`}).join('')}</div>
+ ${AIOK===false?'<p class="ai-off mt">As atividades de escrita usam o professor com IA quando o app é aberto no Claude. Fora dele, você compara sua resposta com um exemplo e avalia a si mesma(o).</p>':''}`;
+ if(s.i>=s.qs.length){const ok=s.qs.filter(q=>q.result).length;
+  return `<span class="lab">Resultado</span><h1>${ok} de ${s.qs.length} certas</h1><p class="mt2 muted">${ok===s.qs.length?'Excelente! Você está dominando esse conteúdo.':ok>=3?'Bom trabalho. As palavras que você errou voltam na revisão de amanhã.':'Errar faz parte: é assim que a memória se fixa. As palavras que você errou voltam na revisão de amanhã.'}</p>
+  <div class="card mt"><h3>O que você praticou</h3><ul class="pend mt2">${s.qs.map(q=>`<li><span>${esc(q.label)}</span><span class="tag ${q.result?'':'en'}">${q.result?'Certo':'Revisar'}</span></li>`).join('')}</ul></div>
+  <div class="row mt"><button class="btn" data-act="start" data-t="${s.t}">Nova sessão</button><button class="btn ghost" data-act="exback">Escolher outra atividade</button></div>`}
+ const q=s.qs[s.i];
+ return `<div class="row sp"><button class="btn ghost sm" data-act="exback">← Atividades</button><span class="muted">Atividade ${s.i+1} de ${s.qs.length}</span></div><div class="prog mt2"><i style="width:${s.i/s.qs.length*100}%"></i></div>
+ <div class="card mt">${qHTML(q,'ex')}${q.ans!=null?`<div class="row mt"><button class="btn" data-act="exnext">${s.i+1<s.qs.length?'Próxima':'Ver resultado'} ${ic('arrow')}</button></div>`:''}</div>`}
+function startSes(t){const used=new Set(),qs=[];const types=t==='mix'?shuf(['situacao','sinonimo','diferenca','associar','dialogo','natural','situacao']):[t];
+ for(let i=0;i<5;i++){const tt=types[i%types.length];let L=UI.exLang==='mix'?(i%2?'en':'pt'):UI.exLang;if(tt==='natural')L='en';if(t==='mix'&&UI.exLang==='pt'&&tt==='natural'){qs.push(mkQ('situacao','pt',used));continue}qs.push(mkQ(tt,L,used))}
+ qs.forEach(q=>{q.after=ok=>{q.result=ok}});UI.ses={t,qs,i:0}}
+
+/* ---------- Português ---------- */
+function wordCards(list){if(!list.length)return '<div class="empty">Nenhuma palavra encontrada com esses filtros.</div>';
+ return `<div class="grid auto">${list.map(x=>{const st=S.items[x.id];return `<button class="card wc" data-open="${x.id}"><div class="row sp"><span class="tag g">${LV[x.lvl]||''}</span>${st&&st.learned?dots(st.box):''}</div><div class="row"><h3>${esc(x.w)}</h3></div>${x.lang==='en'?`<p class="tr small">${esc(x.pt)}</p>`:''}<p class="muted small">${esc(x.syn.slice(0,3).map(s=>s[0]).join(' · '))}</p></button>`}).join('')}</div>`}
+function filt(list,u){const q=u.q.trim().toLowerCase();return list.filter(x=>(!u.lvl||x.lvl===u.lvl)&&(!q||x.w.toLowerCase().includes(q)||(x.pt||'').toLowerCase().includes(q)||x.syn.some(s=>s[0].toLowerCase().includes(q))))}
+function lvlChips(ns,u){return `<div class="row">${[[0,'Todos'],[1,'Básico'],[2,'Intermediário'],[3,'Avançado']].map(([k,t])=>`<button class="chip ${u.lvl===k?'on':''}" data-act="lvl" data-ns="${ns}" data-v="${k}">${t}</button>`).join('')}<input type="search" data-inp="${ns}q" value="${esc(u.q)}" placeholder="Buscar palavra ou sinônimo" aria-label="Buscar" style="max-width:260px;margin-left:auto"></div>`}
+function vPT(){const u=UI.pt;const tabs=[['palavras','Palavras'],['registros','Formal, informal, profissional e acadêmico'],['outra','Diga de outra maneira']];
+ let h=`<span class="lab">Português</span><h1>Diga com mais precisão</h1><p class="muted mt2" style="max-width:62ch">Palavras que usamos o tempo todo e alternativas mais precisas para cada ambiente — com a diferença entre elas.</p>
+ <div class="tabs">${tabs.map(([k,t])=>`<button class="chip ${u.tab===k?'on':''}" data-act="tab" data-ns="pt" data-v="${k}">${t}</button>`).join('')}</div>`;
+ if(u.tab==='palavras')return h+lvlChips('pt',u)+'<div class="mt" id="plist">'+wordCards(filt([...PT,...S.gen.filter(g=>g.lang==='pt')],u))+'</div>';
+ if(u.tab==='registros')return h+regPT();
+ return h+otherHTML('pt')}
+function regPT(){const R=[['Informal','Amigos, família, mensagens rápidas.','Gírias, contrações (tô, pra, a gente), frases curtas.','Me manda isso hoje, beleza?'],['Profissional','Colegas, clientes, reuniões, chat do trabalho.','Claro, cordial e objetivo; sem gírias, mas sem rigidez.','Você consegue me enviar até o fim do dia?'],['Formal','E-mails oficiais, superiores, instituições, documentos.','Tratamento respeitoso, verbos como "solicitar", nada de contrações.','Solicito, por gentileza, o envio do documento até o final do dia.'],['Acadêmico','Trabalhos, artigos, TCC, seminários.','Impessoal, terceira pessoa, vocabulário técnico, argumentação.','Faz-se necessário o envio do material até o término do prazo estabelecido.']];
+ return `<p style="max-width:62ch">A mesma mensagem muda de roupa conforme o ambiente. Compare como o pedido <b>“Preciso que você me mande isso hoje”</b> soa em cada registro:</p>
+ <div class="grid g2 mt">${R.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted small mt2"><b>Quando:</b> ${r[1]}</p><p class="muted small"><b>Características:</b> ${r[2]}</p><p class="mt2" style="font-size:18px;font-family:Fraunces,serif">“${r[3]}”</p></div>`).join('')}</div>
+ <div class="card mt" style="background:var(--sun2)"><h3>Regra de ouro</h3><p class="mt2">Nenhum registro é “melhor”: o melhor é o que combina com a situação. Falar formal demais entre amigos soa distante; informal demais com um cliente soa descuidado.</p></div>`}
+function otherHTML(l){const o=UI.other[l],en=l==='en';
+ let h=`<div class="card"><h3>${en?'Say it another way':'Diga de outra maneira'}</h3><p class="muted mt2">${en?'Escreva uma palavra ou frase (em inglês ou português) e veja como dizê-la em inglês em cinco tons diferentes.':'Escreva uma palavra ou frase e veja como dizê-la em cinco tons diferentes.'}</p>
+ <form class="row mt2" data-form="other" data-l="${l}" style="flex-wrap:nowrap"><input type="text" name="t" value="${esc(o.txt)}" placeholder="${en?'Ex.: Preciso de ajuda com isso':'Ex.: Isso ficou muito bom'}" aria-label="Palavra ou frase"><button class="btn" ${o.busy?'disabled':''}>${o.busy?'<span class="spin"></span>':ic('spark')}</button></form>
+ ${AIOK===false?'<p class="ai-off mt2">Esta ferramenta usa o professor com IA, disponível quando o app é aberto no Claude. Fora dele, ela mostra as alternativas das palavras que já estão nas lições.</p>':''}</div>`;
+ if(o.err)h+=`<p class="ai-off mt">${esc(o.err)}</p>`;
+ if(o.res){const r=o.res;if(r.local){h+=`<div class="card mt">${wordHTML(r.local,true)}</div>`}else{const F=[['simples','Forma simples'],['cotidiana','Natural e cotidiana'],['elaborada','Mais elaborada'],['profissional','Profissional'],['formal','Formal']];
+  h+=`<div class="grid g2 mt">${F.filter(f=>r[f[0]]&&r[f[0]].texto).map(f=>{const it=r[f[0]];return `<div class="card"><span class="lab">${f[1]}</span><div class="row mt2" style="flex-wrap:nowrap;align-items:flex-start"><p style="font-size:19px;font-family:Fraunces,serif;flex:1">${esc(it.texto)}</p>${en?sayBtn(it.texto):''}</div>${en&&it.traducao?`<p class="muted small">${esc(it.traducao)}</p>`:''}${it.nota?`<p class="small mt2">${esc(it.nota)}</p>`:''}<button class="btn ghost sm mt2" data-act="copy" data-t="${esc(it.texto)}">Copiar</button></div>`}).join('')}</div>${r.dica?`<div class="card mt" style="background:var(--sage2)"><span class="lab">Dica do professor</span><p class="mt2">${esc(r.dica)}</p></div>`:''}`}}
+ return h}
+async function runOther(l,txt){const o=UI.other[l];o.txt=txt;o.err='';o.res=null;if(!txt.trim())return;
+ const a=await aiP;
+ if(!a){const k=txt.trim().toLowerCase();const x=catalog().find(z=>z.lang===l&&z.syn&&(z.w.toLowerCase()===k||z.syn.some(s=>s[0].toLowerCase()===k)));if(x)o.res={local:x};else o.err='Sem o professor com IA, só consigo mostrar palavras que já estão nas lições. Tente uma delas, como “'+(l==='pt'?'importante':'important')+'”.';render();return}
+ o.busy=true;render();
+ const lang=l==='en'?'inglês americano':'português brasileiro';
+ const p=`Você é professor de ${lang} para brasileiros adultos, no app Expresse-se. O aluno quer expressar de outras maneiras: «${txt}».
+Escreva 5 versões em ${lang} com o mesmo sentido, em tons diferentes. ${l==='en'?'Se o texto estiver em português, traduza a ideia para inglês natural (nunca literal). Inclua "traducao" (português) em cada item.':''}
+Em "nota", em português, explique em até 18 palavras quando aquela versão funciona melhor. Em "dica", uma observação curta sobre armadilhas ou nuances (até 30 palavras, em português).
+Responda SOMENTE com JSON válido neste formato:
+{"simples":{"texto":"","nota":""${l==='en'?',"traducao":""':''}},"cotidiana":{...},"elaborada":{...},"profissional":{...},"formal":{...},"dica":""}`;
+ try{const r=await a.json(p,{modelTier:'quick'});if(!r||typeof r!=='object')throw 0;o.res=r;track('ex',{txt:`Usou “Diga de outra maneira”: ${txt.slice(0,40)}`})}catch(e){o.err=aiErr(e)}
+ o.busy=false;render()}
+
+/* ---------- English ---------- */
+function vEN(){const u=UI.en;const tabs=[['words','Words & expressions'],['cmp','Português ⇄ English'],['reg','Casual × formal'],['outra','Say it another way']];
+ let h=`<span class="lab">English</span><h1>Speak like you mean it</h1><p class="muted mt2" style="max-width:62ch">Inglês americano do dia a dia: o que cada palavra significa no contexto, como se pronuncia e qual alternativa soa mais natural.</p>
+ <div class="tabs">${tabs.map(([k,t])=>`<button class="chip ${u.tab===k?'on':''}" data-act="tab" data-ns="en" data-v="${k}">${t}</button>`).join('')}</div>`;
+ if(u.tab==='words')return h+lvlChips('en',u)+'<div class="mt" id="elist">'+wordCards(filt([...EN,...S.gen.filter(g=>g.lang==='en')],u))+'</div>';
+ if(u.tab==='cmp')return h+`<p style="max-width:62ch">Traduções nem sempre são equivalentes perfeitos. Cada cartão mostra a forma natural, as alternativas, a armadilha da tradução literal e quando a expressão funciona — ou não.</p><div class="grid g2 mt">${CMP.map(c=>`<div class="card cmp"><div><span class="lab">Português</span><p class="pt">${esc(c.pt)}</p></div><div><span class="lab">Inglês natural</span><div class="row"><p class="pt" style="color:var(--deep2)">${esc(c.en)}</p>${sayBtn(c.en)}</div></div>
+  <ul class="syn">${c.alts.map(a=>`<li><b>${esc(a[0])}</b>${sayBtn(a[0])}<span>${esc(a[1])}</span></li>`).join('')}</ul>
+  <div class="trap"><b>Evite: “${esc(c.trap[0])}”</b><p class="small">${esc(c.trap[1])}</p></div>
+  <div class="works"><div><b>Funciona</b><p>${esc(c.works)}</p></div><div><b>Cuidado</b><p>${esc(c.not)}</p></div></div></div>`).join('')}</div>`;
+ if(u.tab==='reg'){const R=[['Casual','Friends, family, texts','Can you send it over today?'],['Professional','Coworkers, clients, team chat','Could you send it by end of day?'],['Formal','Official emails, senior leaders','I would appreciate it if you could send the document by the end of the day.']];
+  return h+`<p style="max-width:62ch">No inglês americano, a formalidade aparece mais no <b>tom</b> (could, would, I'd appreciate) do que em palavras difíceis. Veja o mesmo pedido em três registros:</p><div class="grid g3 mt">${R.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted small">${r[1]}</p><div class="row mt2" style="flex-wrap:nowrap;align-items:flex-start"><p style="font-size:18px;font-family:Fraunces,serif;flex:1">“${r[2]}”</p>${sayBtn(r[2])}</div></div>`).join('')}</div>
+  <div class="card mt" style="background:var(--sun2)"><h3>Suavizadores que soam nativos</h3><ul class="syn mt2"><li><b>Just</b>${sayBtn('Just checking in.')}<span>“Just checking in” — deixa a cobrança leve.</span></li><li><b>I was wondering if…</b>${sayBtn('I was wondering if you could help me.')}<span>Pedido educado e indireto.</span></li><li><b>Would you mind…?</b>${sayBtn('Would you mind sending it again?')}<span>“Você se importaria de…?” — muito cortês.</span></li><li><b>No worries</b>${sayBtn('No worries!')}<span>“Sem problemas”, leve e simpático.</span></li></ul></div>`}
+ return h+otherHTML('en')}
+
+/* ---------- Situações ---------- */
+function vSit(){if(!UI.sit){return `<span class="lab">Situações do cotidiano</span><h1>Palavras para a vida real</h1><p class="muted mt2" style="max-width:62ch">Vocabulário, diálogo com áudio e simulações curtas para cada situação, em português e em inglês.</p>
+ <div class="grid auto mt">${SIT.map(s=>`<button class="tcard" data-act="sit" data-id="${s.id}">${ic(s.ic)}<h3>${esc(s.t)}</h3><p class="muted small">${esc(s.d)}</p></button>`).join('')}</div>`}
+ const s=SIT.find(z=>z.id===UI.sit);
+ return `<button class="btn ghost sm" data-act="sit" data-id="">← Todas as situações</button><h1 class="mt2">${esc(s.t)}</h1><p class="muted mt2">${esc(s.d)}</p>
+ <div class="card mt"><h3>Vocabulário e expressões</h3><table class="mt2"><thead><tr><th>Português</th><th>English</th></tr></thead><tbody>${s.voc.map(v=>`<tr><td>${esc(v[0])}</td><td><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><b>${esc(v[1])}</b>${sayBtn(v[1])}</div></td></tr>`).join('')}</tbody></table></div>
+ <div class="card mt"><div class="row sp"><h3>Diálogo</h3><div class="row"><button class="btn ghost sm" data-act="trt">${UI.tr?'Ocultar tradução':'Mostrar tradução'}</button><button class="btn sm" data-act="sayall" data-id="${s.id}">${ic('sound')} Ouvir tudo</button></div></div>
+ <div class="ex mt2">${s.dlg.map(l=>`<div class="row" style="flex-wrap:nowrap;align-items:flex-start;${l[0]==='B'?'border-left-color:var(--sun)':''}"><span class="tag ${l[0]==='B'?'en':''}">${l[0]}</span><div style="flex:1;border:0;padding:0;background:none"><b>${esc(l[1])}</b>${UI.tr?`<p class="muted small">${esc(l[2])}</p>`:''}</div>${sayBtn(l[1])}</div>`).join('')}</div></div>
+ <h2 class="mt3">Simulações</h2><div class="grid g2 mt">${s.sims.map((m,k)=>{const ns=`sim-${s.id}-${k}`;if(!UI.simQ[ns])UI.simQ[ns]=simQ(s,m);return `<div class="card">${qHTML(UI.simQ[ns],ns)}${UI.simQ[ns].ans!=null?`<button class="btn ghost sm mt2" data-act="simreset" data-ns="${ns}">Tentar de novo</button>`:''}</div>`}).join('')}</div>
+ <div class="card mt" style="background:var(--sage2)"><h3>Pratique de verdade</h3><p class="mt2">O professor faz o papel da outra pessoa nesta situação e comenta as suas respostas.</p><div class="row mt2"><button class="btn" data-act="simprof" data-id="${s.id}" data-l="en">Simular em inglês</button><button class="btn ghost" data-act="simprof" data-id="${s.id}" data-l="pt">Simular em português</button></div></div>`}
+
+/* ---------- Meu vocabulário ---------- */
+function vocList(){const u=UI.v,q=u.q.trim().toLowerCase();return catalog().filter(x=>(x.custom||isLearned(x.id))&&(u.lang==='all'||x.lang===u.lang)&&(u.cat==='all'||x.cat===u.cat)&&(!u.lvl||x.lvl===u.lvl)&&(!q||x.w.toLowerCase().includes(q)||(x.mean||'').toLowerCase().includes(q)))
+ .sort((a,b)=>((S.items[b.id]||{}).learned||'').localeCompare((S.items[a.id]||{}).learned||''))}
+function vVoc(){const u=UI.v,due=dueList().length,list=vocList();
+ return `<div class="row sp"><div><span class="lab">Meu vocabulário</span><h1>Seu dicionário pessoal</h1></div><div class="row"><a class="btn ${due?'sun':'ghost'}" href="#revisao">${due?`Revisar ${due} ${due===1?'palavra':'palavras'}`:'Nada para revisar'}</a><button class="btn" data-act="addtoggle">${ic('plus')} Adicionar palavra</button></div></div>
+ ${UI.add?addForm():''}
+ <div class="card mt"><div class="grid g4" style="gap:10px">
+  <select data-sel="lang" aria-label="Idioma"><option value="all">Todos os idiomas</option><option value="pt" ${u.lang==='pt'?'selected':''}>Português</option><option value="en" ${u.lang==='en'?'selected':''}>English</option></select>
+  <select data-sel="cat" aria-label="Categoria"><option value="all">Todas as categorias</option>${CATS.map(c=>`<option ${u.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+  <select data-sel="lvl" aria-label="Dificuldade"><option value="0">Todas as dificuldades</option>${[1,2,3].map(n=>`<option value="${n}" ${u.lvl===n?'selected':''}>${LV[n]}</option>`).join('')}</select>
+  <input type="search" data-inp="vq" value="${esc(u.q)}" placeholder="Buscar" aria-label="Buscar no vocabulário"></div></div>
+ <div class="mt" id="vlist">${vocRows(list)}</div>`}
+function vocRows(list){if(!list.length)return `<div class="empty">${catalog().some(x=>x.custom||isLearned(x.id))?'Nenhuma palavra com esses filtros.':'Seu dicionário está vazio por enquanto. As palavras entram aqui quando você as estuda no desafio diário, salva uma lição ou adiciona manualmente.'}</div>`;
+ return `<div class="card" style="padding:6px 18px"><table class="stack"><thead><tr><th>Palavra</th><th>Idioma</th><th>Significado</th><th>Aprendida em</th><th>Domínio</th></tr></thead><tbody>${list.map(x=>{const st=S.items[x.id]||{};return `<tr data-open="${x.id}" style="cursor:pointer"><td><b>${esc(x.w)}</b></td><td>${x.lang==='en'?'English':'Português'}</td><td class="small">${esc(x.lang==='en'&&x.pt?x.pt:(x.mean||'').slice(0,90))}</td><td class="small">${st.learned?esc(toD(st.learned).toLocaleDateString('pt-BR')):'—'}</td><td>${dots(st.box||0)} <span class="small muted">${mastery(st.box||0)}</span></td></tr>`}).join('')}</tbody></table></div>`}
+function addForm(){return `<form class="card mt" data-form="add"><h3>Nova palavra ou expressão</h3><div class="grid g2 mt2" style="gap:12px">
+ <label><span class="lab">Palavra ou expressão *</span><input type="text" name="w" required maxlength="60"></label>
+ <label><span class="lab">Idioma</span><select name="lang"><option value="pt">Português</option><option value="en">English</option></select></label>
+ <label style="grid-column:1/-1"><span class="lab">Significado *</span><input type="text" name="mean" required maxlength="200"></label>
+ <label><span class="lab">Sinônimos (separe por vírgula)</span><input type="text" name="syn" maxlength="200"></label>
+ <label><span class="lab">Categoria</span><select name="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+ <label style="grid-column:1/-1"><span class="lab">Exemplos (um por linha)</span><textarea name="ex" maxlength="600"></textarea></label>
+ <label><span class="lab">Dificuldade</span><select name="lvl"><option value="1">Básico</option><option value="2" selected>Intermediário</option><option value="3">Avançado</option></select></label></div>
+ <div class="row mt"><button class="btn">Salvar palavra</button><button type="button" class="btn ghost" data-act="addtoggle">Cancelar</button></div></form>`}
+
+/* ---------- Meu progresso ---------- */
+function vProg(){const acc=accuracy(),due=dueList();const t=today();
+ const d7=[...Array(7)].map((_,i)=>{const d=addDays(t,i-6),L=S.log[d];return {d,v:L?(L.study+L.ex+L.rev):0}});const m7=Math.max(4,...d7.map(x=>x.v));
+ const months=[...Array(6)].map((_,i)=>{const dt=toD(t);dt.setDate(1);dt.setMonth(dt.getMonth()-5+i);return {k:ymd(dt).slice(0,7),l:dt.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}});
+ months.forEach(m=>{m.v=Object.values(S.items).filter(it=>it.learned&&it.learned.slice(0,7)===m.k).length});const mm=Math.max(4,...months.map(m=>m.v));
+ const cats=Object.entries(S.cat).map(([k,c])=>({k,n:c.ok+c.err,r:c.err/(c.ok+c.err)})).filter(c=>c.n>0).sort((a,b)=>b.r-a.r||b.n-a.n).slice(0,6);
+ let ok=0,er=0;for(const k in S.log){ok+=S.log[k].ok;er+=S.log[k].err}
+ return `<span class="lab">Meu progresso</span><h1>Sua evolução, dia após dia</h1><p class="muted mt2">Todos os números vêm das suas atividades reais no app.</p>
+ <div class="grid g4 mt"><div class="card stat"><span class="lab">Palavras em português</span><b>${learnedCount('pt')}</b></div><div class="card stat"><span class="lab">Words in English</span><b>${learnedCount('en')}</b></div><div class="card stat"><span class="lab">Taxa de acertos</span><b>${acc==null?'—':acc+'%'}</b><span class="small muted">${ok+er?`${ok} certas de ${ok+er}`:'ainda sem exercícios'}</span></div><div class="card stat"><span class="lab">Dias seguidos</span><b>${streak()}</b></div></div>
+ <div class="grid g2 mt"><div class="card"><h3>Últimos 7 dias</h3><p class="muted small">atividades por dia</p><div class="bars mt">${d7.map(x=>`<div><i class="${x.d===t?'today':''}" style="height:${x.v?Math.max(8,x.v/m7*100):3}%"></i><span>${x.v}</span><span>${['D','S','T','Q','Q','S','S'][toD(x.d).getDay()]}</span></div>`).join('')}</div></div>
+ <div class="card"><h3>Últimos 6 meses</h3><p class="muted small">palavras aprendidas por mês</p><div class="bars mt">${months.map(m=>`<div><i style="height:${m.v?Math.max(8,m.v/mm*100):3}%"></i><span>${m.v}</span><span>${esc(m.l)}</span></div>`).join('')}</div></div></div>
+ <div class="grid g2 mt"><div class="card"><div class="row sp"><h3>Precisam de revisão</h3>${due.length?'<a class="btn sm sun" href="#revisao">Revisar agora</a>':''}</div>${due.length?`<div class="altc mt2">${due.slice(0,24).map(x=>`<span>${esc(x.w)}</span>`).join('')}</div>`:'<p class="muted mt2">Nenhuma palavra pendente.</p>'}</div>
+ <div class="card"><h3>Categorias com mais dificuldade</h3><p class="muted small">percentual de erros nos exercícios</p>${cats.length?cats.map(c=>`<div class="hbar"><span>${esc(c.k)}</span><div><i style="width:${Math.round(c.r*100)}%"></i></div><b>${Math.round(c.r*100)}%</b></div>`).join(''):'<p class="muted mt2">Aparece depois dos primeiros exercícios.</p>'}</div></div>
+ <div class="card mt"><h3>Histórico de atividades</h3>${S.hist.length?`<ul class="pend mt2">${S.hist.slice(0,25).map(h=>`<li><span>${esc(h.txt)}</span><span class="small muted">${esc(new Date(h.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</span></li>`).join('')}</ul>`:'<p class="muted mt2">Seu histórico começa na primeira atividade.</p>'}</div>`}
+
+/* ---------- Professor ---------- */
+function profile(){const cats=Object.entries(S.cat).filter(([k,c])=>c.err>0).sort((a,b)=>b[1].err/(b[1].ok+b[1].err)-a[1].err/(a[1].ok+a[1].err)).slice(0,3).map(([k,c])=>`${k} (${c.err} erros de ${c.ok+c.err})`);
+ const due=dueList().slice(0,10).map(x=>x.w);const errs=[...new Set(S.errs.slice(0,10).map(e=>e.w))];
+ return `Perfil do aluno${S.name?` (nome: ${S.name})`:''}: ${learnedCount('pt')} palavras aprendidas em português e ${learnedCount('en')} em inglês; taxa de acertos ${accuracy()??'sem dados'}%; categorias com mais erros: ${cats.join('; ')||'sem dados'}; erros recentes: ${errs.join(', ')||'nenhum'}; palavras com revisão pendente: ${due.join(', ')||'nenhuma'}.`}
+const SYS=()=>`Você é o professor particular do app Expresse-se, que ensina vocabulário de português brasileiro e inglês americano a adultos brasileiros. Seja acolhedor, paciente e didático. Escreva em português, salvo quando o aluno pedir ou durante simulações em inglês.
+Regras: respostas curtas (até 150 palavras); sem jargão técnico excessivo; ao corrigir, mostre a versão corrigida e explique o porquê em 1 ou 2 frases simples; quando útil, ofereça alternativas informal/profissional/formal; nunca trate traduções como equivalentes perfeitos — diga quando a expressão funciona e quando não. Em simulações de conversa, faça o papel combinado, uma fala por vez; depois de cada resposta do aluno, dê um feedback curto (o que ficou bom e uma sugestão) e continue. Use **negrito** só para destacar palavras-chave. Não use tabelas nem títulos.
+${profile()}`;
+function vProf(){const off=AIOK===false;
+ return `<span class="lab">Professor IA</span><h1>Seu professor particular</h1><p class="muted mt2" style="max-width:62ch">Peça explicações, correções, exemplos personalizados ou uma simulação de conversa. O professor conhece o seu progresso e recomenda revisões.</p>
+ ${off?'<p class="ai-off mt">O professor com IA funciona quando o app é aberto no Claude. Todo o resto do aplicativo funciona normalmente aqui.</p>':''}
+ <div class="tabs">${[['Explique uma palavra','Explique, de forma simples, a palavra: '],['Corrija minha frase','Corrija esta frase e explique: '],['Crie exemplos para mim','Crie 3 exemplos personalizados com a palavra: '],['Simular conversa em inglês','!Vamos simular uma conversa em inglês: você é uma colega de trabalho numa reunião rápida. Comece com a primeira fala.'],['Simular conversa em português','!Vamos simular uma conversa profissional em português: você é um cliente que quer remarcar uma entrega. Comece com a primeira fala.'],['O que devo revisar?','!Com base no meu desempenho, o que devo revisar agora e por quê? Sugira um mini plano para hoje.']].map(([t,p])=>`<button class="chip" data-act="chip" data-p="${esc(p)}" ${off?'disabled':''}>${t}</button>`).join('')}</div>
+ <div class="card"><div class="chat" id="chatbox">${S.chat.length?S.chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${md(m.content)}</div>`).join(''):`<div class="msg a">Olá${S.name?', '+esc(S.name):''}! Sou seu professor no Expresse-se. Pode me mandar uma palavra, uma frase para corrigir ou pedir uma simulação de conversa. Por onde começamos?</div>`}${UI.chatBusy&&!UI.stream?'<div class="msg a"><span class="spin"></span></div>':''}${UI.stream?`<div class="msg a" id="streamm">${md(UI.stream)}</div>`:''}</div>
+ <form class="row mt2" data-form="chat" style="flex-wrap:nowrap;align-items:flex-end"><textarea name="m" id="chatin" placeholder="Escreva sua mensagem…" aria-label="Mensagem" style="min-height:52px" ${off?'disabled':''}></textarea><button class="btn" ${UI.chatBusy||off?'disabled':''} aria-label="Enviar">${ic('arrow')}</button></form>
+ ${S.chat.length?'<div class="row mt2"><button class="btn ghost sm" data-act="chatclear">Nova conversa</button></div>':''}</div>`}
+async function sendChat(txt){txt=txt.trim();if(!txt||UI.chatBusy)return;const a=await ai();if(!a)return;
+ S.chat.push({role:'user',content:txt});UI.chatBusy=true;UI.stream='';render();
+ const msgs=[{role:'user',content:SYS()},{role:'assistant',content:'Entendido! Estou pronto para ajudar.'},...S.chat.slice(-20)];
+ try{const r=await a(msgs,{cache:false,onText:({text})=>{UI.stream=text;const e=$('#streamm');if(e){e.innerHTML=md(text);const c=$('#chatbox');c.scrollTop=c.scrollHeight}else if(view==='professor')render()}});
+  S.chat.push({role:'assistant',content:r.text||UI.stream});track('ex',{txt:'Conversou com o professor'})}catch(e){S.chat.push({role:'assistant',content:aiErr(e)})}
+ if(S.chat.length>30)S.chat=S.chat.slice(-30);UI.chatBusy=false;UI.stream='';save();if(view==='professor')render()}
+
+async function genWords(l){const a=await ai();if(!a)return;UI.genBusy=true;render();
+ const ex=l==='pt'?PT[0]:EN[0];const sample=JSON.stringify(Object.assign({},ex,{lang:undefined}));
+ const have=catalog().filter(x=>x.lang===l).map(x=>x.w).join(', ');
+ const p=`Crie 5 novas entradas para um app de vocabulário de ${l==='pt'?'português brasileiro (palavras comuns que podem ser substituídas por alternativas mais precisas)':'inglês americano do cotidiano (palavras ou expressões úteis para brasileiros)'}.
+Não repita nenhuma destas: ${have}.
+Use exatamente o mesmo formato e o mesmo nível de cuidado deste exemplo (explicações em português; "lvl" 1 a 3; "cat" uma de: ${CATS.join(', ')}; em "q", a opção correta é o índice "a" e as outras opções devem ser plausíveis mas claramente menos adequadas, com "why" explicando a diferença):
+${sample}
+Responda SOMENTE com um array JSON de 5 objetos.`;
+ try{const r=await a.json(p,{modelTier:'default'});const arr=Array.isArray(r)?r:(r&&Array.isArray(r.items)?r.items:[]);let n=0;
+  for(const o of arr){if(!o||typeof o.w!=='string'||!Array.isArray(o.syn)||o.syn.length<4||!o.q||!Array.isArray(o.q.o)||o.q.o.length<3||typeof o.q.a!=='number'||!o.q.o[o.q.a])continue;
+   const id='g-'+l+'-'+o.w.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').slice(0,40);if(byId(id))continue;
+   const x={id,lang:l,gen:true,w:String(o.w),lvl:[1,2,3].includes(o.lvl)?o.lvl:2,cat:CATS.includes(o.cat)?o.cat:'Outros',mean:String(o.mean||''),syn:o.syn.filter(s=>Array.isArray(s)&&s[0]).map(s=>[String(s[0]),String(s[1]||'')]),ex:Array.isArray(o.ex)?o.ex.map(e=>Array.isArray(e)?[String(e[0]),String(e[1]||'')]:String(e)).slice(0,3):[],q:{s:String(o.q.s),o:o.q.o.map(String),a:o.q.a,why:String(o.q.why||'')}};
+   if(l==='pt'){x.amb=Array.isArray(o.amb)?o.amb.filter(a=>Array.isArray(a)).map(a=>[String(a[0]),String(a[1]||'')]):[];x.alt=Array.isArray(o.alt)?o.alt.map(String):[];x.inf=String(o.inf||'')}
+   else{x.pt=String(o.pt||'');x.ph=String(o.ph||'');x.when=String(o.when||'')}
+   if(l==='pt'&&!x.amb.length)delete x.amb;S.gen.push(x);n++}
+  if(!n)throw {code:'parse'};
+  const P=S.daily;if(P&&P.date===today()&&((l==='pt'&&P.step===0)||(l==='en'&&P.step===1))){P[l]=catalog().filter(x=>x.lang===l&&!x.custom&&x.syn&&!isLearned(x.id)).slice(0,5).map(x=>x.id);P.i=0}
+  save(true);toast(`${n} palavras novas criadas!`)}catch(e){toast(e&&e.code==='parse'?'O professor não conseguiu criar palavras no formato certo. Tente de novo.':aiErr(e))}
+ UI.genBusy=false;render()}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+ const say=e.target.closest('[data-say]');if(say){e.preventDefault();e.stopPropagation();speak(say.dataset.say);return}
+ const op=e.target.closest('[data-open]');if(op){const x=byId(op.dataset.open);if(x)openSheet(wordHTML(x));return}
+ if(e.target.id==='sheet'){closeSheet();return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,ns=b.dataset.ns;
+ if(a==='close')closeSheet();
+ else if(a==='continue'){const P=plan();location.hash=P.step<5?'#desafio':dueList().length?'#revisao':'#'+(S.last||'portugues')}
+ else if(a==='learn'){learn(b.dataset.id);toast('Salva no seu vocabulário. Ela volta para revisão amanhã.');openSheet(wordHTML(byId(b.dataset.id)));render()}
+ else if(a==='delcustom'){S.custom=S.custom.filter(x=>x.id!==b.dataset.id);delete S.items[b.dataset.id];save();closeSheet();toast('Palavra excluída.');render()}
+ else if(a==='askprof'){closeSheet();location.hash='#professor';setTimeout(()=>sendChat(`Me explique a palavra ${b.dataset.l==='en'?'em inglês':''} “${b.dataset.w}” com exemplos do dia a dia e diga quando ela NÃO funciona.`),50)}
+ else if(a==='dnext'){const P=plan();learn(b.dataset.id);P.i++;if(P.i>=P[P.step?'en':'pt'].length){P.step++;P.i=0}save();render();window.scrollTo(0,0)}
+ else if(a==='dskip'||a==='dstep'){const P=plan();P.step++;P.i=0;UI.dq=null;if(P.step>=5){UI.rv=null;track('study',{txt:'Concluiu o desafio diário'})}save();render();window.scrollTo(0,0)}
+ else if(a==='gen')genWords(b.dataset.l);
+ else if(a==='ans'){const q=QREG[ns];if(!q||q.ans!=null)return;q.ans=+b.dataset.i;record(q,q.opts[q.ans].ok);render()}
+ else if(a==='ml'){const q=QREG[ns];q.sel=+b.dataset.i;q.msg='';render()}
+ else if(a==='mr'){const q=QREG[ns];if(q.sel==null){q.msg='Primeiro toque numa palavra à esquerda.';render();return}const i=+b.dataset.i;
+  if(i===q.sel){q.done.push(i);q.sel=null;q.msg='';q.flash=null}else{q.miss++;q.flash=i;q.msg=`Não combina: “${q.pairs[q.sel][0]}” significa “${q.pairs[q.sel][1]}”.`}
+  if(q.done.length===q.pairs.length){q.ans=1;record(q,q.miss===0)}render()}
+ else if(a==='wcheck'){const q=QREG[ns],t=($('#w-'+ns)||{}).value||'';q.draft=t;if(!t.trim()){toast('Escreva sua resposta primeiro.');return}const ai2=await aiP;if(!ai2){q.self=true;render();return}
+  q.busy=true;q.err='';render();
+  try{const r=await ai2.json(`Você é um professor de idiomas acolhedor e corrige a resposta de um aluno brasileiro.
+Tarefa: ${q.task}
+Resposta do aluno: «${t}»
+Responda SOMENTE com JSON: {"correto": true ou false (true se cumpre a tarefa e está gramaticalmente correta, mesmo que possa melhorar no estilo), "avaliacao": "1 frase curta e encorajadora", "versao_melhorada": "a frase corrigida ou aprimorada", "explicacao": "até 2 frases simples, em português, explicando os ajustes", "outras_formas": ["até 2 alternativas"]}`,{modelTier:'quick'});
+   q.res=r||{};q.ans=1;record(q,!!q.res.correto)}catch(err){q.err=aiErr(err)}q.busy=false;render()}
+ else if(a==='wselfgo'){const q=QREG[ns];q.draft=($('#w-'+ns)||{}).value||'';q.self=true;render()}
+ else if(a==='wself'){const q=QREG[ns];q.ans=1;record(q,b.dataset.ok==='1');render()}
+ else if(a==='rvshow'){UI.rv.show=true;render()}
+ else if(a==='rv'){const R=UI.rv,ok=b.dataset.ok==='1',id=R.list[R.i];grade(id,ok);if(ok)R.ok++;const x=byId(id);track('rev',{ok,cat:x&&x.cat,txt:`Revisou “${x?x.w:id}”`});R.i++;R.show=false;
+  if(ns==='d'&&R.i>=R.list.length){const P=plan();P.step=5;UI.rv=null;track('study',{txt:'Concluiu o desafio diário'})}render()}
+ else if(a==='exlang'){UI.exLang=b.dataset.l;render()}
+ else if(a==='start'){startSes(b.dataset.t);render();window.scrollTo(0,0)}
+ else if(a==='exnext'){UI.ses.i++;render();window.scrollTo(0,0)}
+ else if(a==='exback'){UI.ses=null;render()}
+ else if(a==='tab'){UI[ns].tab=b.dataset.v;render()}
+ else if(a==='lvl'){UI[ns].lvl=+b.dataset.v;render()}
+ else if(a==='sit'){UI.sit=b.dataset.id||null;render();window.scrollTo(0,0)}
+ else if(a==='trt'){UI.tr=!UI.tr;render()}
+ else if(a==='sayall'){const s=SIT.find(z=>z.id===b.dataset.id);if(TTS){TTS.speak(s.dlg.map(l=>({text:l[1],voice:l[0]==='A'?'buttery':'airy',language:'en'}))).catch(()=>{})}else speak(s.dlg.map(l=>l[1]).join(' '))}
+ else if(a==='simreset'){delete UI.simQ[ns];render()}
+ else if(a==='simprof'){const s=SIT.find(z=>z.id===b.dataset.id);location.hash='#professor';setTimeout(()=>sendChat(b.dataset.l==='en'?`Vamos simular, em inglês, uma situação de “${s.t}”. Você faz o papel da outra pessoa, começa com a primeira fala e me dá feedback curto depois de cada resposta minha.`:`Vamos simular, em português, uma situação de “${s.t}”. Você faz o papel da outra pessoa, começa com a primeira fala e me dá feedback curto depois de cada resposta minha, sugerindo formas mais adequadas ao contexto.`),50)}
+ else if(a==='addtoggle'){UI.add=!UI.add;render()}
+ else if(a==='chip'){const p=b.dataset.p;if(p[0]==='!')sendChat(p.slice(1));else{const t=$('#chatin');t.value=p;t.focus();t.setSelectionRange(p.length,p.length)}}
+ else if(a==='chatclear'){S.chat=[];save();render()}
+ else if(a==='copy'){try{await navigator.clipboard.writeText(b.dataset.t);toast('Copiado!')}catch(err){toast('Não foi possível copiar aqui.')}}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form,fd=new FormData(f);
+ if(k==='name'){const n=String(fd.get('n')||'').trim();if(n){S.name=n.slice(0,40);save();render()}}
+ else if(k==='other')runOther(f.dataset.l,String(fd.get('t')||''));
+ else if(k==='chat'){const t=String(fd.get('m')||'');sendChat(t)}
+ else if(k==='add'){const w=String(fd.get('w')||'').trim(),mean=String(fd.get('mean')||'').trim();if(!w||!mean){toast('Preencha a palavra e o significado.');return}
+  const id='c-'+Date.now();const lang=String(fd.get('lang'));
+  S.custom.push({id,custom:true,w,lang,mean,pt:lang==='en'?mean:'',syn:String(fd.get('syn')||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>[s,'']),ex:String(fd.get('ex')||'').split('\n').map(s=>s.trim()).filter(Boolean),cat:String(fd.get('cat')),lvl:+fd.get('lvl')});
+  learn(id);UI.add=false;toast('Palavra adicionada ao seu dicionário.');render()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.inp;if(!k)return;const v=e.target.value;
+ if(k==='ptq'){UI.pt.q=v;$('#plist').innerHTML=wordCards(filt([...PT,...S.gen.filter(g=>g.lang==='pt')],UI.pt))}
+ else if(k==='enq'){UI.en.q=v;$('#elist').innerHTML=wordCards(filt([...EN,...S.gen.filter(g=>g.lang==='en')],UI.en))}
+ else if(k==='vq'){UI.v.q=v;$('#vlist').innerHTML=vocRows(vocList())}});
+document.addEventListener('change',e=>{const k=e.target.dataset.sel;if(!k)return;UI.v[k]=k==='lvl'?+e.target.value:e.target.value;$('#vlist').innerHTML=vocRows(vocList())});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chatin'){e.preventDefault();sendChat(e.target.value)}});
+window.addEventListener('hashchange',route);
+route();initCloud();
+}
+</script>
+</body>
+</html>
